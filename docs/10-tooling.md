@@ -18,6 +18,8 @@ cmake --preset tsan && cmake --build --preset tsan && ctest --preset tsan
 
 UBSan is set to stop the test on the first finding (`-fno-sanitize-recover=all`). By default it only prints a message and carries on, which ctest would hide behind a green result.
 
+The `asan` and `tsan` presets run on the answer key. To point them at your own work, configure the `dev` preset with `-DLCT_SANITIZE=ON` (or `-DLCT_TSAN=ON`); run plain `cmake --preset dev` afterwards to turn it off.
+
 ASan and TSan **can't be combined** in one build, so they're separate presets. Both slow things down 2–10×, so they're for tests, not production.
 
 **Rule of thumb:** if a test crashed once for a mysterious reason, run it under ASan before you debug by staring.
@@ -27,7 +29,7 @@ ASan and TSan **can't be combined** in one build, so they're separate presets. B
 A linter that understands C++. We ship a `.clang-tidy` config and an opt-in switch:
 
 ```sh
-CC=clang CXX=clang++ cmake -S . -B build/tidy -DLCT_CLANG_TIDY=ON
+CC=clang CXX=clang++ cmake -S . -B build/tidy -DLCT_CLANG_TIDY=ON -DLCT_SOLUTIONS=ON
 cmake --build build/tidy
 ```
 
@@ -45,10 +47,12 @@ Triaging that output is exercise 1.
 
 `.github/workflows/ci.yml` runs on every push:
 
-1. GCC build + tests, C++23, warnings as errors
+1. GCC `dev` (chapter 00 plus your exercises) and `solutions` (the full answer key), C++23, warnings as errors
 2. GCC with `asan`
 3. GCC with `tsan`
-4. Clang build + tests (chapter 05 is skipped automatically if its standard library lacks `std::expected`)
+4. Clang `solutions` build + tests (chapter 05 is skipped automatically if its standard library lacks `std::expected`)
+
+On your own fork, the `dev` job treats warnings as errors, so a half-finished exercise (an unused parameter in a stub, say) turns CI red. That is CI doing its job: fix the warning, or push when you are green.
 
 Nothing exotic: it calls the same presets you run locally. If it passes on your machine with the presets, it should pass in CI, and **that's the whole reason for presets.**
 

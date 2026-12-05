@@ -1,6 +1,16 @@
 # 02 · Iteration
 
-Code: `code/ch02_iteration/`
+Your work: `exercises/ch02_iteration/` · Answer key: `code/ch02_iteration/`
+
+> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch02_iteration/`: `repeat_test.cpp`, `repeat.hpp`, `repeat.cpp`.
+>
+> **Behaviour:** A function that repeats some text a given number of times. Decide what repeating zero times gives, and what a negative count means.
+>
+> **Think about:** The boundaries: zero, one, many, and a count that makes no sense.
+>
+> **You'll need:** `EXPECT_EQ` and `EXPECT_THROW(statement, ExceptionType)`. Assert the exception *type*: `EXPECT_ANY_THROW` can be fooled by an unrelated failure. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+>
+> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 C++ has `for`, `while` and range-`for`. Today we use a plain `for` to repeat a string, and we meet `string_view` and testing for exceptions.
 
@@ -95,6 +105,17 @@ result.reserve(text.size() * static_cast<std::size_t>(count));
 ```
 
 This avoids repeated reallocation as the string grows. Run the tests: still green. You can only refactor with confidence because the tests exist.
+
+## Break it on purpose
+
+Tests are only meaningful if they *can fail*. Once everything is green, sabotage your own implementation in each way below, **one at a time**, and run the tests. Every sabotage should turn at least one test red. If one stays green, you have found a hole: write the test that catches it, then undo the sabotage.
+
+- Ignore the count and repeat once.
+- Repeat one time too few.
+- Delete the negative-count check. (If this one survives, check whether you used `EXPECT_ANY_THROW`: it can be satisfied by an unrelated failure, such as the string refusing to allocate an enormous size.)
+- Repeat only the first character of the text.
+
+One more check: Is there a test for each boundary (zero, one, many, negative)? Does the failure message for each say what was wrong?
 
 ## What you learned
 

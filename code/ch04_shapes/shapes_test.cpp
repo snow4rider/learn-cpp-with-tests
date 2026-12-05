@@ -38,7 +38,8 @@ INSTANTIATE_TEST_SUITE_P(
         ShapeCase{"rectangle", std::make_shared<Rectangle>(12.0, 6.0), 72.0, 36.0},
         ShapeCase{"circle", std::make_shared<Circle>(10.0),
                   std::numbers::pi * 100.0, std::numbers::pi * 20.0},
-        ShapeCase{"triangle", std::make_shared<Triangle>(3.0, 4.0, 5.0), 6.0, 12.0}),
+        ShapeCase{"triangle", std::make_shared<Triangle>(3.0, 4.0, 5.0), 6.0, 12.0},
+        ShapeCase{"isosceles", std::make_shared<Triangle>(5.0, 5.0, 6.0), 12.0, 16.0}),
     [](const ::testing::TestParamInfo<ShapeCase>& info) { return info.param.name; });
 
 TEST(Shapes, SquareRectanglePerimeter) {

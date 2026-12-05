@@ -8,6 +8,13 @@ TEST(Wallet, DepositIncreasesBalance) {
   EXPECT_EQ(wallet.balance().value, 10);
 }
 
+TEST(Wallet, DepositsAccumulate) {
+  Wallet wallet;
+  wallet.deposit(Bitcoin{10});
+  wallet.deposit(Bitcoin{5});
+  EXPECT_EQ(wallet.balance().value, 15);
+}
+
 TEST(Wallet, WithdrawDecreasesBalance) {
   Wallet wallet;
   wallet.deposit(Bitcoin{20});

@@ -5,6 +5,7 @@ set(LCT_CXX_STANDARD 23 CACHE STRING "C++ standard (20 works for everything exce
 option(LCT_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 option(LCT_SANITIZE "Build with AddressSanitizer + UBSan" OFF)
 option(LCT_CLANG_TIDY "Run clang-tidy on chapter code while building" OFF)
+option(LCT_SOLUTIONS "Build the finished answer key (code/) instead of your exercises/" OFF)
 option(LCT_TSAN "Build with ThreadSanitizer (cannot combine with LCT_SANITIZE)" OFF)
 
 set(CMAKE_CXX_STANDARD ${LCT_CXX_STANDARD})
@@ -39,8 +40,23 @@ include(GoogleTest)
 include(cmake/Chapter.cmake)
 enable_testing()
 
+# Chapter 00 (setup) always builds from the answer key so a fresh clone has something green.
+add_subdirectory(code/ch00_setup)
+
 file(GLOB chapter_dirs RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/code ${CMAKE_CURRENT_SOURCE_DIR}/code/ch*)
 list(SORT chapter_dirs)
-foreach(dir IN LISTS chapter_dirs)
-  add_subdirectory(code/${dir})
-endforeach()
+list(REMOVE_ITEM chapter_dirs ch00_setup)
+
+if(LCT_SOLUTIONS)
+  # Answer key: every finished chapter.
+  foreach(dir IN LISTS chapter_dirs)
+    add_subdirectory(code/${dir})
+  endforeach()
+else()
+  # Your work: exercises/chNN_name/ holds only a CMakeLists.txt until you add files.
+  set(LCT_EXERCISE ON)
+  foreach(dir IN LISTS chapter_dirs)
+    add_subdirectory(exercises/${dir})
+  endforeach()
+  set(LCT_EXERCISE OFF)
+endif()

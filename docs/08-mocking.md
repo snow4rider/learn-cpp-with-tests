@@ -1,6 +1,16 @@
 # 08 · Mocking
 
-Code: `code/ch08_mocking/`
+Your work: `exercises/ch08_mocking/` · Answer key: `code/ch08_mocking/`
+
+> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch08_mocking/`: `countdown_test.cpp`, `countdown.hpp`, `countdown.cpp`.
+>
+> **Behaviour:** A countdown that prints 3, 2, 1, then Go!, pausing between numbers. Your tests must not actually wait. Order matters: print, pause, print, pause, print, pause, then Go!.
+>
+> **Think about:** How do you test timing without time? And how do you check *order*, not just counts?
+>
+> **You'll need:** gMock (`MOCK_METHOD`, `StrictMock`, `EXPECT_CALL`; your stub already links `GTest::gmock_main`). **Hint:** to check order, let one fake record both the writes and the pauses in a single log, flushing after each number so every write is visible. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+>
+> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 We'll write a countdown that prints `3`, `2`, `1`, `Go!` with a one-second pause between numbers. The tests must not take three real seconds. We'll fix that with a **test double**, and use GoogleMock to build one.
 
@@ -124,6 +134,17 @@ We first wrote `std::endl`; `clang-tidy` flagged it, since `endl` is `'\n'` plus
 The first test is a *mock*: it verifies "this call happened N times". The second uses a hand-written *spy*: it records and you inspect afterwards. gMock can also check order (`InSequence`), but a hand-rolled spy was clearer here.
 
 Be careful. Tests coupled to every internal call break whenever you refactor, even though behaviour hasn't changed. Mock the *boundaries* (time, network, disk), not your own internals. If you need ten `EXPECT_CALL`s to test one function, that function wants to be several functions.
+
+## Break it on purpose
+
+Tests are only meaningful if they *can fail*. Once everything is green, sabotage your own implementation in each way below, **one at a time**, and run the tests. Every sabotage should turn at least one test red. If one stays green, you have found a hole: write the test that catches it, then undo the sabotage.
+
+- Never pause between numbers.
+- Forget the final Go!.
+- Start counting from 2.
+- Print all three numbers first, then do all three pauses. This is the order check: is it caught?
+
+One more check: Would your tests fail if the same events happened in the wrong order, and not only if the counts were wrong?
 
 ## What you learned
 

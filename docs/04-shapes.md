@@ -1,6 +1,16 @@
 # 04 · Shapes: interfaces and parameterized tests
 
-Code: `code/ch04_shapes/`
+Your work: `exercises/ch04_shapes/` · Answer key: `code/ch04_shapes/`
+
+> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch04_shapes/`: `shapes_test.cpp`, `shapes.hpp`, `shapes.cpp`.
+>
+> **Behaviour:** Rectangles, circles and triangles (given three sides) that each know their area and perimeter, usable through one common interface.
+>
+> **Think about:** How do you write the tests once and run them for every shape? And which shapes make a bug *visible*?
+>
+> **You'll need:** A base class with a virtual destructor, parameterized tests (`TEST_P`, `INSTANTIATE_TEST_SUITE_P`) and `EXPECT_NEAR` for floating point. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+>
+> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 Go has interfaces that types satisfy implicitly. C++ does it with **abstract base classes** and `virtual` functions. We'll write a `Shape` hierarchy and meet **parameterized tests**, which are the C++ answer to Go's table-driven tests.
 
@@ -69,7 +79,8 @@ INSTANTIATE_TEST_SUITE_P(
         ShapeCase{"rectangle", std::make_shared<Rectangle>(12.0, 6.0), 72.0, 36.0},
         ShapeCase{"circle", std::make_shared<Circle>(10.0),
                   std::numbers::pi * 100.0, std::numbers::pi * 20.0},
-        ShapeCase{"triangle", std::make_shared<Triangle>(3.0, 4.0, 5.0), 6.0, 12.0}),
+        ShapeCase{"triangle", std::make_shared<Triangle>(3.0, 4.0, 5.0), 6.0, 12.0},
+        ShapeCase{"isosceles", std::make_shared<Triangle>(5.0, 5.0, 6.0), 12.0, 16.0}),
     [](const ::testing::TestParamInfo<ShapeCase>& info) { return info.param.name; });
 ```
 
@@ -91,7 +102,18 @@ Add the circle row first. Red (no `Circle` yet). Green:
 double Circle::area() const { return std::numbers::pi * radius_ * radius_; }
 ```
 
-Then the triangle. Its area uses Heron's formula: with semi-perimeter `s = (a+b+c)/2`, area is `sqrt(s(s-a)(s-b)(s-c))`. A 3-4-5 triangle gives 6 and is easy to check by hand, which makes it a good test case.
+Then the triangle. Its area uses Heron's formula: with semi-perimeter `s = (a+b+c)/2`, area is `sqrt(s(s-a)(s-b)(s-c))`. A 3-4-5 triangle gives 6, easy to check by hand, so it makes a good *first* case. But use *two* different triangles: 3-4-5 alone is too forgiving (see "Break it on purpose"), so we add a 5-5-6 isosceles triangle whose area, 12, you can also check by hand.
+
+## Break it on purpose
+
+Tests are only meaningful if they *can fail*. Once everything is green, sabotage your own implementation in each way below, **one at a time**, and run the tests. Every sabotage should turn at least one test red. If one stays green, you have found a hole: write the test that catches it, then undo the sabotage.
+
+- Don't square the radius in the circle's area.
+- Make a rectangle's perimeter use width times height.
+- Leave one side out of the triangle's perimeter.
+- Drop one factor from Heron's formula by replacing `s - c` with `1`, where `c` is the longest side. With a 3-4-5 triangle as your only triangle it survives. Why? What second triangle fixes it?
+
+One more check: Do your test shapes have different areas and perimeters, so swapping them would be noticed?
 
 ## What you learned
 
