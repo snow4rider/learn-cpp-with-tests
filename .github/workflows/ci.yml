@@ -10,11 +10,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        preset: [dev, asan, tsan]
+        preset: [dev, solutions, asan, tsan]
     steps:
       - uses: actions/checkout@v4
       - name: Lower ASLR entropy (GitHub runners break GCC sanitizers otherwise)
-        if: matrix.preset != 'dev'
+        if: matrix.preset == 'asan' || matrix.preset == 'tsan'
         run: sudo sysctl -w vm.mmap_rnd_bits=28
       - name: Configure
         run: cmake --preset ${{ matrix.preset }} -DLCT_WARNINGS_AS_ERRORS=ON
@@ -31,11 +31,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake --preset dev -DLCT_WARNINGS_AS_ERRORS=ON
+        run: cmake --preset solutions -DLCT_WARNINGS_AS_ERRORS=ON
         env:
           CC: clang
           CXX: clang++
       - name: Build
-        run: cmake --build --preset dev -j
+        run: cmake --build --preset solutions -j
       - name: Test
-        run: ctest --preset dev
+        run: ctest --preset solutions

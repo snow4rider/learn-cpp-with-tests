@@ -1,6 +1,16 @@
 # 06 · Maps
 
-Code: `code/ch06_maps/`
+Your work: `exercises/ch06_maps/` · Answer key: `code/ch06_maps/`
+
+> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch06_maps/`: `dictionary_test.cpp`, `dictionary.hpp`, `dictionary.cpp`.
+>
+> **Behaviour:** A dictionary that can search for a word (the word might not be there), add a word, update a definition, and remove a word. Decide what happens when you add a word that exists, or update or remove one that doesn't.
+>
+> **Think about:** Each failure case separately from the happy path.
+>
+> **You'll need:** `std::unordered_map`, `std::optional` and `EXPECT_THROW`. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+>
+> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 C++ has two map types: `std::map` (sorted, tree) and `std::unordered_map` (hash). We'll build a tiny dictionary around `std::unordered_map` and meet `std::optional` and a famous trap.
 
@@ -96,6 +106,17 @@ Our errors are small types derived from `std::runtime_error`, so you can catch t
 ## Why exceptions here but `expected` in chapter 05?
 
 Honestly, either would do, and that's the point: pick one idiom per API and stay consistent. Exercise 2 asks you to swap.
+
+## Break it on purpose
+
+Tests are only meaningful if they *can fail*. Once everything is green, sabotage your own implementation in each way below, **one at a time**, and run the tests. Every sabotage should turn at least one test red. If one stays green, you have found a hole: write the test that catches it, then undo the sabotage.
+
+- Let add silently overwrite an existing word.
+- Let update insert a word that wasn't there.
+- Make removing a missing word silent.
+- Make a search miss return an empty string instead of "nothing" (adapt this to however your design reports a miss).
+
+One more check: Is every failure case (duplicate, missing) tested on its own, and does the original data survive a failed add?
 
 ## What you learned
 

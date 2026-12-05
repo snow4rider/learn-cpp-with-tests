@@ -5,6 +5,30 @@
 function(add_chapter name)
   cmake_parse_arguments(ARG "" "" "SOURCES;TESTS;LIBS;TEST_LIBS" ${ARGN})
 
+  # Exercises mode: stay quiet until the learner has written a test file.
+  if(LCT_EXERCISE)
+    # Re-run CMake automatically when the learner adds or removes files in this folder.
+    file(GLOB _watch CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp ${CMAKE_CURRENT_SOURCE_DIR}/*.hpp)
+    set(_have_test FALSE)
+    foreach(t IN LISTS ARG_TESTS)
+      if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${t})
+        set(_have_test TRUE)
+      endif()
+    endforeach()
+    if(NOT _have_test)
+      list(GET ARG_TESTS 0 _first_test)
+      message(STATUS "${name}: waiting for your test (${_first_test})")
+      return()
+    endif()
+    # Test written, code not yet: this is the first red bar. Say so plainly.
+    foreach(s IN LISTS ARG_SOURCES)
+      if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${s})
+        message(FATAL_ERROR "${name}: found your test, now create ${s} next to it "
+                            "(it can start empty). That missing file is your first red bar.")
+      endif()
+    endforeach()
+  endif()
+
   set(_deps "")
   if(ARG_SOURCES)
     add_library(${name} STATIC ${ARG_SOURCES})

@@ -1,6 +1,16 @@
 # 03 · Vectors and `span`
 
-Code: `code/ch03_vectors/`
+Your work: `exercises/ch03_vectors/` · Answer key: `code/ch03_vectors/`
+
+> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch03_vectors/`: `sum_test.cpp`, `sum.hpp`, `sum.cpp`.
+>
+> **Behaviour:** A function that sums a run of integers, and a second that takes several groups of integers and, for each group, sums everything *except its first element*.
+>
+> **Think about:** Empty input, and a group with nothing in it.
+>
+> **You'll need:** `std::span`, and gMock matchers: `EXPECT_THAT(value, ElementsAre(...))` (your stub already links `GTest::gmock_main`). New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+>
+> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 Go has arrays and slices. C++ has `std::array` (fixed size), `std::vector` (growable) and, since C++20, `std::span` (a *view* of any contiguous run of elements, like a Go slice that doesn't own anything).
 
@@ -104,7 +114,17 @@ TEST(SumAllTails, EmptyVectorGivesZero) {
 totals.push_back(group.empty() ? 0 : sum(std::span<const int>(group).subspan(1)));
 ```
 
-Run this test *before* adding the guard. It crashes (on GCC 13 with the `asan` preset you get an AddressSanitizer SEGV report pointing into `std::accumulate`). A crash with a stack trace beats a silently wrong answer, and sanitizers earn their keep here.
+Run this test *before* adding the guard. It crashes (on GCC 13, configure with `cmake --preset dev -DLCT_SANITIZE=ON` and you get an AddressSanitizer SEGV report pointing into `std::accumulate`; run plain `cmake --preset dev` afterwards to turn it off). A crash with a stack trace beats a silently wrong answer, and sanitizers earn their keep here.
+
+## Break it on purpose
+
+Tests are only meaningful if they *can fail*. Once everything is green, sabotage your own implementation in each way below, **one at a time**, and run the tests. Every sabotage should turn at least one test red. If one stays green, you have found a hole: write the test that catches it, then undo the sabotage.
+
+- Skip the last element when summing.
+- Make the "tail" start at the first element instead of the second.
+- Remove whatever handles an empty group (expect a crash, which counts as a red test; if your design needs no guard, skip this one).
+
+One more check: Did you test empty input at both levels: an empty list, and an empty group inside a list?
 
 ## What you learned
 

@@ -1,6 +1,16 @@
 # 09 · Concurrency
 
-Code: `code/ch09_concurrency/`
+Your work: `exercises/ch09_concurrency/` · Answer key: `code/ch09_concurrency/`
+
+> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch09_concurrency/`: `checker_test.cpp`, `checker.hpp`, `checker.cpp`.
+>
+> **Behaviour:** A function that checks a list of URLs concurrently and reports which are reachable. The thing that actually checks one URL is passed in, so tests never touch the network.
+>
+> **Think about:** Two separate claims: it gets the right answers, and it is actually concurrent. Can one test prove both?
+>
+> **You'll need:** `std::async`, `std::future`, a fake checker function passed in, and `std::chrono` for timing. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+>
+> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 Go has goroutines and channels. C++ has threads, futures, and a lot of rope. We'll use the friendliest tool, `std::async`, to make a slow function fast, and we'll use a sanitizer to check we didn't hurt ourselves.
 
@@ -98,16 +108,25 @@ Nothing structural. We made `check` a `const&` captured by reference; that is sa
 Don't trust your reasoning, run the detector:
 
 ```sh
-cmake --preset tsan && cmake --build --preset tsan && ctest --preset tsan
+cmake --preset dev -DLCT_TSAN=ON && cmake --build --preset dev && ctest --preset dev
 ```
 
-Clean run = no races observed. Now deliberately break it (write to the map from inside the lambda) and run again. TSan names the two conflicting accesses. That's the difference between "I think it's fine" and "a tool checked".
+Clean run = no races observed. (This checks *your* code. Run plain `cmake --preset dev` afterwards to turn the sanitizer off again. `cmake --preset tsan` does the same for the finished answer key.) Now deliberately break it (write to the map from inside the lambda) and run again. TSan names the two conflicting accesses. That's the difference between "I think it's fine" and "a tool checked".
 
 A sanitizer only catches races that *happen during the run*. Passing is evidence, not proof.
 
 ## Honest limits
 
 One thread per URL is fine for 100 URLs and ruinous for 100,000. In libstdc++ and libc++, `std::async` starts a thread per call with no pool and no limit (MSVC's implementation behaves differently, so this varies by toolchain). Real code would use a bounded pool (a future `std::execution`, or a library). We kept the chapter small to teach the idea (return values, don't share state) rather than the infrastructure.
+
+## Break it on purpose
+
+Tests are only meaningful if they *can fail*. Once everything is green, sabotage your own implementation in each way below, **one at a time**, and run the tests. Every sabotage should turn at least one test red. If one stays green, you have found a hole: write the test that catches it, then undo the sabotage.
+
+- Check the URLs one at a time instead of concurrently (one way: `std::launch::deferred`). It still gets the right answers. Which of your tests notices?
+- Invert every result.
+
+One more check: Does your speed test fail for a serial version while your answer test still passes? Why do you want both?
 
 ## What you learned
 
@@ -118,6 +137,6 @@ One thread per URL is fine for 100 URLs and ruinous for 100,000. In libstdc++ an
 
 ## Exercises
 
-1. Break it with a shared-map write and run `tsan`. Read the report. Then fix it with a `std::mutex` and compare: which version is simpler? Which scales better?
+1. Break it with a shared-map write and run with TSan on, as above. Read the report. Then fix it with a `std::mutex` and compare: which version is simpler? Which scales better?
 2. Test the checker throws. What happens to the exception in an `async` task? (Hint: `f.get()`.)
 3. Limit concurrency to 8 at a time. How would you test that limit?

@@ -1,36 +1,104 @@
 {
   "version": 3,
-  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
   "configurePresets": [
     {
       "name": "dev",
       "displayName": "Debug with warnings",
       "binaryDir": "${sourceDir}/build/dev",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LCT_SOLUTIONS": "OFF",
+        "LCT_SANITIZE": "OFF",
+        "LCT_TSAN": "OFF"
+      }
+    },
+    {
+      "name": "solutions",
+      "displayName": "Answer key: all finished chapters",
+      "inherits": "dev",
+      "binaryDir": "${sourceDir}/build/solutions",
+      "cacheVariables": {
+        "LCT_SOLUTIONS": "ON"
+      }
     },
     {
       "name": "asan",
       "displayName": "Debug with ASan + UBSan",
-      "inherits": "dev",
+      "inherits": "solutions",
       "binaryDir": "${sourceDir}/build/asan",
-      "cacheVariables": { "LCT_SANITIZE": "ON" }
+      "cacheVariables": {
+        "LCT_SANITIZE": "ON"
+      }
     },
     {
       "name": "tsan",
       "displayName": "Debug with ThreadSanitizer",
-      "inherits": "dev",
+      "inherits": "solutions",
       "binaryDir": "${sourceDir}/build/tsan",
-      "cacheVariables": { "LCT_TSAN": "ON" }
+      "cacheVariables": {
+        "LCT_TSAN": "ON"
+      }
     }
   ],
   "buildPresets": [
-    { "name": "dev", "configurePreset": "dev", "configuration": "Debug" },
-    { "name": "asan", "configurePreset": "asan", "configuration": "Debug" },
-    { "name": "tsan", "configurePreset": "tsan", "configuration": "Debug" }
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "configuration": "Debug"
+    },
+    {
+      "name": "solutions",
+      "configurePreset": "solutions",
+      "configuration": "Debug"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan",
+      "configuration": "Debug"
+    }
   ],
   "testPresets": [
-    { "name": "dev", "configurePreset": "dev", "configuration": "Debug", "output": { "outputOnFailure": true } },
-    { "name": "asan", "configurePreset": "asan", "configuration": "Debug", "output": { "outputOnFailure": true } },
-    { "name": "tsan", "configurePreset": "tsan", "configuration": "Debug", "output": { "outputOnFailure": true } }
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "solutions",
+      "configurePreset": "solutions",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
   ]
 }

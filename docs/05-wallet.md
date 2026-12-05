@@ -1,6 +1,16 @@
 # 05 · Wallet: references, const, and `std::expected`
 
-Code: `code/ch05_wallet/` (needs **C++23**)
+Your work: `exercises/ch05_wallet/` · Answer key: `code/ch05_wallet/` (needs **C++23**)
+
+> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch05_wallet/`: `wallet_test.cpp`, `wallet.hpp`, `wallet.cpp`.
+>
+> **Behaviour:** A wallet that holds an amount of a bitcoin-like type, accepts deposits, and allows withdrawals. A withdrawal bigger than the balance must be refused and must leave the balance alone. (Needs C++23.)
+>
+> **Think about:** What does the wallet look like *after* a failed withdrawal?
+>
+> **You'll need:** `std::expected` (C++23), `ASSERT_TRUE(result.has_value())` and `result.error()`. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+>
+> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 This chapter covers three things Go people trip over: C++ **copies by default**, `const` is a promise the compiler enforces, and errors have more than one idiom.
 
@@ -34,6 +44,19 @@ class Wallet {
   Bitcoin balance_{0};
 };
 ```
+
+A second test deposits twice, to prove deposits *accumulate*:
+
+```cpp
+TEST(Wallet, DepositsAccumulate) {
+  Wallet wallet;
+  wallet.deposit(Bitcoin{10});
+  wallet.deposit(Bitcoin{5});
+  EXPECT_EQ(wallet.balance().value, 15);
+}
+```
+
+We only thought of it when we sabotaged our own code at the end of the chapter: with a single deposit per test, "overwrite instead of add" slipped through.
 
 ## Copies, references, and why `const`
 
@@ -103,6 +126,17 @@ std::expected<void, WalletError> Wallet::withdraw(Bitcoin amount) {
 Notice the second test also checks the balance **didn't change**. Failure paths are where state gets corrupted, so test the aftermath.
 
 `enum class` (scoped enum) keeps names out of the global scope and refuses silent conversion to `int`.
+
+## Break it on purpose
+
+Tests are only meaningful if they *can fail*. Once everything is green, sabotage your own implementation in each way below, **one at a time**, and run the tests. Every sabotage should turn at least one test red. If one stays green, you have found a hole: write the test that catches it, then undo the sabotage.
+
+- Let withdraw succeed even when the balance is too small.
+- Make withdraw forget to subtract.
+- Make a refused withdraw still subtract from the balance.
+- Make deposit overwrite the balance instead of adding to it. Did you ever deposit twice in one test?
+
+One more check: After a failed withdrawal, did you check the *state* of the wallet and not only the error?
 
 ## What you learned
 
