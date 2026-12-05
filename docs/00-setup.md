@@ -17,7 +17,7 @@ g++ --version   # or clang++
 
 ## The shape of the repo
 
-```
+```text
 CMakeLists.txt          top level: standard, GoogleTest, finds every chapter
 cmake/Chapter.cmake     add_chapter(): one line per chapter
 CMakePresets.json       "dev", "solutions", "asan" and "tsan" presets
@@ -90,7 +90,7 @@ TEST(Hello, SaysHelloWorld) {
 
 Try to build it with `hello.hpp` and `hello.cpp` missing. CMake refuses:
 
-```
+```text
 CMake Error at cmake/Chapter.cmake (add_library):
   Cannot find source file: hello.cpp
 ```
@@ -123,7 +123,7 @@ std::string hello() {
 
 Build and run:
 
-```
+```text
 [ RUN      ] Hello.SaysHelloWorld
 [       OK ] Hello.SaysHelloWorld (0 ms)
 [  PASSED  ] 1 test.
@@ -135,7 +135,7 @@ Green.
 
 Change the return string to `"Hello, wurld"` and run again. GoogleTest tells you exactly what went wrong:
 
-```
+```text
 Failure
 Expected equality of these values:
   hello()
@@ -149,12 +149,12 @@ Fix it back. You just did red, green, and a pointless refactor (nothing to clean
 
 `CMakePresets.json` gives you named configurations:
 
-| preset | what it does |
-|--------|--------------|
-| `dev`  | Debug build with `-Wall -Wextra -Wpedantic`; builds chapter 00 and your `exercises/` |
-| `solutions` | Same, but builds the finished answer key for every chapter |
-| `asan` | Same, plus AddressSanitizer and UBSan: catches memory bugs while tests run, and stops on the first one |
-| `tsan` | Same, plus ThreadSanitizer: catches data races (chapter 09) |
+| preset      | what it does                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| `dev`       | Debug build with `-Wall -Wextra -Wpedantic`; builds chapter 00 and your `exercises/`                   |
+| `solutions` | Same, but builds the finished answer key for every chapter                                             |
+| `asan`      | Same, plus AddressSanitizer and UBSan: catches memory bugs while tests run, and stops on the first one |
+| `tsan`      | Same, plus ThreadSanitizer: catches data races (chapter 09)                                            |
 
 The sanitizer presets are for GCC and Clang. MSVC is untested here.
 

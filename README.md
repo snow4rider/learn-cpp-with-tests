@@ -33,7 +33,7 @@ Want to see what finished looks like? Run `cmake --preset solutions && cmake --b
 ## Chapters
 
 | # | topic | you meet |
-|---|-------|----------|
+| --- | ----- | -------- |
 | [00](docs/00-setup.md) | Setup | CMake, FetchContent, GoogleTest, presets |
 | [01](docs/01-integers.md) | Integers | red/green/refactor, headers vs sources |
 | [02](docs/02-iteration.md) | Iteration | `for`, `string_view`, `EXPECT_THROW` |
@@ -48,7 +48,7 @@ Want to see what finished looks like? Run `cmake --preset solutions && cmake --b
 
 ## Layout
 
-```
+```text
 exercises/chNN_name/   YOUR work: starts as just a CMakeLists.txt
 code/chNN_name/        the answer key: finished code and tests
 docs/                  the chapters
