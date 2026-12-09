@@ -1,3 +1,58 @@
+# Build outputs
 build/
-.superpowers/
+cmake-build-*/
+out/
+bin/
+obj/
+Debug/
+Release/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+compile_commands.json
+Testing/
+
+# Compiled files and libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+
+# GoogleTest artifacts
+gtest_build/
+test-results/
+*.gcda
+*.gcno
+*.gcov
+
+# VS Code
+.vscode/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Common local files
 .DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# C/C++ editor and IDE files
+*.swp
+*.swo
+*.swn
+*.user
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.VC.opendb
