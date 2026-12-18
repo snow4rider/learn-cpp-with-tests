@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 project(learn_cpp_with_tests LANGUAGES CXX)
 
-set(LCT_CXX_STANDARD 23 CACHE STRING "C++ standard (20 works for everything except chapter 05)")
+set(LCT_CXX_STANDARD 23 CACHE STRING "C++ standard (20 works for everything except chapter 06)")
 option(LCT_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 option(LCT_SANITIZE "Build with AddressSanitizer + UBSan" OFF)
 option(LCT_CLANG_TIDY "Run clang-tidy on chapter code while building" OFF)
@@ -40,7 +40,7 @@ include(GoogleTest)
 include(cmake/Chapter.cmake)
 enable_testing()
 
-# Chapter 00 (setup) always builds from the answer key so a fresh clone has something green.
+# Chapter 00 (setup) is a ready-made smoke test that always builds, so a fresh clone has something green.
 add_subdirectory(code/ch00_setup)
 
 file(GLOB chapter_dirs RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/code ${CMAKE_CURRENT_SOURCE_DIR}/code/ch*)

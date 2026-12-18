@@ -1,4 +1,4 @@
-# 00 · Setup: CMake, GoogleTest, and your first red bar
+# 00 · Setup: CMake and GoogleTest
 
 In Go you type `go test` and it just works. C++ has no test runner, no package manager, and no opinion on how to build things. So before we write a single test, we spend ten minutes wiring up the machinery. After this chapter you never touch it again.
 
@@ -29,7 +29,7 @@ docs/                   what you're reading
 Each chapter has a folder in `code/` (the answer key) and one in `exercises/` (yours), and calls one helper:
 
 ```cmake
-add_chapter(ch00_setup
+add_chapter(ch01_hello
   SOURCES hello.cpp
   TESTS hello_test.cpp)
 ```
@@ -44,12 +44,12 @@ cmake --build --preset dev    # compile
 ctest --preset dev            # run all tests
 ```
 
-The `dev` preset builds chapter 00 and **your** work from `exercises/`. Chapters 01 to 09 will say `waiting for your test` until you create their test files, which is correct. To see everything finished, use `cmake --preset solutions` instead (the same three steps with `--preset solutions`). Chapter 00 is the only chapter you edit inside `code/`: it is a worked example, so a fresh clone has something green. When you add files to an exercise, just build again: the build notices them.
+The `dev` preset builds chapter 00 and **your** work from `exercises/`. Chapter 00 is one ready-made test, `Setup.ToolchainWorks` (`code/ch00_setup/setup_test.cpp`): you don't edit it, it only proves your compiler, CMake and GoogleTest work, so a fresh clone has something green. Chapters 01 to 10 will say `waiting for your test` until you create their test files, which is correct. To see everything finished, use `cmake --preset solutions` instead (the same three steps with `--preset solutions`). When you add files to an exercise, just build again: the build notices them.
 
 Run one chapter's tests:
 
 ```sh
-ctest --preset dev -R Hello
+ctest --preset dev -R Setup
 ```
 
 Or run its executable directly for nicer output:
@@ -70,81 +70,6 @@ A test is *meaningful* when it would catch a real bug. Keep these in mind from c
 - **After a failure, check the state.** Not only that it failed, but that nothing else broke.
 - **Make it fail first, and for the right reason.** Then sabotage the finished code to prove the test can still fail.
 
-## Your first red bar
-
-The rule of this book: **the test comes first, and you watch it fail.** A test you never saw fail might not test anything.
-
-Here's the test (`code/ch00_setup/hello_test.cpp`):
-
-```cpp
-#include "hello.hpp"
-
-#include <gtest/gtest.h>
-
-TEST(Hello, SaysHelloWorld) {
-  EXPECT_EQ(hello(), "Hello, world");
-}
-```
-
-`TEST(Suite, Name)` declares a test. `EXPECT_EQ(actual, expected)` checks equality and, if it fails, prints both values.
-
-Try to build it with `hello.hpp` and `hello.cpp` missing. CMake refuses:
-
-```text
-CMake Error at cmake/Chapter.cmake (add_library):
-  Cannot find source file: hello.cpp
-```
-
-Red. That's the compiler asking you to write the thing.
-
-## Green
-
-Make the smallest thing that compiles and passes.
-
-`hello.hpp` is the **interface**, which other files include:
-
-```cpp
-#pragma once
-
-#include <string>
-
-std::string hello();
-```
-
-`hello.cpp` is the **implementation**, compiled once:
-
-```cpp
-#include "hello.hpp"
-
-std::string hello() {
-  return "Hello, world";
-}
-```
-
-Build and run:
-
-```text
-[ RUN      ] Hello.SaysHelloWorld
-[       OK ] Hello.SaysHelloWorld (0 ms)
-[  PASSED  ] 1 test.
-```
-
-Green.
-
-## Seeing a real failure
-
-Change the return string to `"Hello, wurld"` and run again. GoogleTest tells you exactly what went wrong:
-
-```text
-Failure
-Expected equality of these values:
-  hello()
-    Which is: "Hello, wurld"
-  "Hello, world"
-```
-
-Fix it back. You just did red, green, and a pointless refactor (nothing to clean up yet).
-
 ## Presets, warnings and sanitizers
 
 `CMakePresets.json` gives you named configurations:
@@ -154,7 +79,7 @@ Fix it back. You just did red, green, and a pointless refactor (nothing to clean
 | `dev`       | Debug build with `-Wall -Wextra -Wpedantic`; builds chapter 00 and your `exercises/`                   |
 | `solutions` | Same, but builds the finished answer key for every chapter                                             |
 | `asan`      | Same, plus AddressSanitizer and UBSan: catches memory bugs while tests run, and stops on the first one |
-| `tsan`      | Same, plus ThreadSanitizer: catches data races (chapter 09)                                            |
+| `tsan`      | Same, plus ThreadSanitizer: catches data races (chapter 10)                                            |
 
 The sanitizer presets are for GCC and Clang. MSVC is untested here.
 
@@ -166,18 +91,18 @@ cmake --preset asan && cmake --build --preset asan && ctest --preset asan
 
 Want warnings to be errors? `cmake --preset dev -DLCT_WARNINGS_AS_ERRORS=ON`.
 
-Want C++20 instead of 23? `-DLCT_CXX_STANDARD=20`. Only chapter 05 needs 23 and it skips itself cleanly otherwise.
+Want C++20 instead of 23? `-DLCT_CXX_STANDARD=20`. Only chapter 06 needs 23 and it skips itself cleanly otherwise.
 
 ## What you learned
 
 - C++ needs a build system (CMake) and a test framework (GoogleTest) and nothing ships by default.
 - `FetchContent` downloads GoogleTest at configure time. No installing it system-wide.
-- A **header** declares, a **source file** defines.
 - `ctest` runs every discovered test; `-R name` filters.
-- Red first. Always.
+- Presets name your configurations; the sanitizer presets catch bugs while tests run.
 
 ## Exercises
 
-1. Add a second test, `TEST(Hello, GreetsAPerson)`, for `hello("Chris")` returning `"Hello, Chris"`. What happens to your first test? (Hint: overloads.)
-2. Run `ctest --preset dev --verbose` and find where GoogleTest's own output appears.
-3. Break the CMake on purpose (misspell `hello.cpp`) and read the error. Get comfortable with what CMake complaints look like.
+1. Run `ctest --preset dev --verbose` and find where GoogleTest's own output appears.
+2. Break the CMake on purpose (misspell `setup_test.cpp` in `code/ch00_setup/CMakeLists.txt`) and read the error. Get comfortable with what CMake complaints look like. Then fix it back.
+
+Next: [01 · Hello, world](01-hello.md), your first red bar.
