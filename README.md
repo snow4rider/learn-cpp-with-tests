@@ -79,4 +79,4 @@ Once you've finished a chapter, try the reverse: delete your `.hpp`/`.cpp` but k
 
 ## Verified on
 
-GCC 13.3 and Clang 18.1 (Ubuntu 24.04), C++23 and C++20. Chapter 06 is skipped automatically where `std::expected` isn't available (Clang 18 with libstdc++ 13, or any C++20 build). **MSVC is untested.** The GitHub Actions workflow is written but had not run when this was written.
+GCC 13.3 and Clang 18.1 (Ubuntu 24.04), C++23 and C++20. Chapter 06 is skipped automatically where `std::expected` isn't available (Clang 18 with libstdc++ 13, or any C++20 build). **MSVC is untested.** GitHub Actions runs on every push: GCC 13 with the `dev`, `solutions`, `asan` and `tsan` presets, and Clang with `solutions`, all passing.
