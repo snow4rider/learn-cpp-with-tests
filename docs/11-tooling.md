@@ -51,6 +51,7 @@ Triaging that output is exercise 1.
 2. GCC with `asan`
 3. GCC with `tsan`
 4. Clang `solutions` build + tests (chapter 06 is skipped automatically if its standard library lacks `std::expected`)
+5. Every Part C answer key (`code/cmake/c*`) configured, built and tested on its own, plus C7 through its presets
 
 On your own fork, the `dev` job treats warnings as errors, so a half-finished exercise (an unused parameter in a stub, say) turns CI red. That is CI doing its job: fix the warning, or push when you are green.
 

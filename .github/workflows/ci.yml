@@ -39,3 +39,25 @@ jobs:
         run: cmake --build --preset solutions -j
       - name: Test
         run: ctest --preset solutions
+
+  cmake-part:
+    runs-on: ubuntu-24.04
+    env:
+      CC: gcc-13
+      CXX: g++-13
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test every Part C answer key on its own
+        run: |
+          set -e
+          for d in code/cmake/c*/; do
+            n=$(basename "$d")
+            echo "::group::$n"
+            cmake -S "$d" -B "build/$n"
+            cmake --build "build/$n" -j
+            ctest --test-dir "build/$n" --output-on-failure
+            echo "::endgroup::"
+          done
+      - name: Presets (C7)
+        working-directory: code/cmake/c07_presets
+        run: cmake --preset release && cmake --build --preset release -j && ctest --preset release

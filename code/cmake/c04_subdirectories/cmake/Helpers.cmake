@@ -1,0 +1,20 @@
+# hello_program(<name> SOURCES a.cpp ... [LIBS lib ...])
+#
+# An executable with warnings on, linked to LIBS.
+function(hello_program name)
+  cmake_parse_arguments(ARG "" "" "SOURCES;LIBS" ${ARGN})
+  if(NOT ARG_SOURCES)
+    message(FATAL_ERROR "hello_program(${name}): give at least one file in SOURCES")
+  endif()
+  add_executable(${name} ${ARG_SOURCES})
+  target_link_libraries(${name} PRIVATE ${ARG_LIBS})
+  hello_warnings(${name})
+endfunction()
+
+function(hello_warnings target)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /W4)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+endfunction()

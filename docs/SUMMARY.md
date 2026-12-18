@@ -1,6 +1,20 @@
 # Summary
 
 - [Learn C++ with Tests](../README.md)
+
+## Part C · CMake from scratch
+
+- [C1 · Your first CMakeLists.txt](c01-first-project.md)
+- [C2 · Libraries and targets](c02-libraries-and-targets.md)
+- [C3 · Variables, options and warnings](c03-variables-and-options.md)
+- [C4 · Subdirectories and functions](c04-subdirectories-and-functions.md)
+- [C5 · CTest: tests without a framework](c05-ctest.md)
+- [C6 · FetchContent and GoogleTest](c06-fetchcontent-googletest.md)
+- [C7 · Presets](c07-presets.md)
+- [C8 · How this book is built](c08-this-books-build.md)
+
+## C++ with tests
+
 - [00 · Setup: CMake and GoogleTest](00-setup.md)
 - [01 · Hello, world: your first red bar](01-hello.md)
 - [02 · Integers](02-integers.md)

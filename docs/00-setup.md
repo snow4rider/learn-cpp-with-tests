@@ -1,19 +1,8 @@
 # 00 · Setup: CMake and GoogleTest
 
-In Go you type `go test` and it just works. C++ has no test runner, no package manager, and no opinion on how to build things. So before we write a single test, we spend ten minutes wiring up the machinery. After this chapter you never touch it again.
+In Go you type `go test` and it just works. C++ has no test runner, no package manager, and no opinion on how to build things. So before we write a single test, we spend ten minutes running the book's own build.
 
-You will need:
-
-- A C++ compiler: **GCC 13+**, **Clang 17+** or **MSVC 2022**
-- **CMake 3.21+**
-- **git** (CMake uses it to fetch GoogleTest)
-
-Check:
-
-```sh
-cmake --version
-g++ --version   # or clang++
-```
+If you did [Part C](c01-first-project.md), every file here will look familiar. If you skipped it, you need the tools listed in [C1](c01-first-project.md#what-you-need) (a C++ compiler, CMake 3.21+ and git), and you can treat the build as given for now: [C8](c08-this-books-build.md) explains it line by line.
 
 ## The shape of the repo
 
@@ -23,6 +12,7 @@ cmake/Chapter.cmake     add_chapter(): one line per chapter
 CMakePresets.json       "dev", "solutions", "asan" and "tsan" presets
 code/chNN_name/        the answer key: every finished chapter
 exercises/chNN_name/   YOUR work: starts as just a CMakeLists.txt
+code/cmake/, exercises/cmake/   Part C: standalone CMake projects, not part of this build
 docs/                   what you're reading
 ```
 
@@ -34,7 +24,7 @@ add_chapter(ch01_hello
   TESTS hello_test.cpp)
 ```
 
-That builds a library from `SOURCES`, a test executable from `TESTS`, links GoogleTest, and registers every `TEST(...)` with CTest so `ctest` can list and run them individually.
+That builds a library from `SOURCES`, a test executable from `TESTS`, links GoogleTest, and registers every `TEST(...)` with CTest so `ctest` can list and run them individually. You write a cut-down version of it yourself in [C8](c08-this-books-build.md).
 
 ## Build and run everything
 
@@ -72,7 +62,7 @@ A test is *meaningful* when it would catch a real bug. Keep these in mind from c
 
 ## Presets, warnings and sanitizers
 
-`CMakePresets.json` gives you named configurations:
+`CMakePresets.json` gives you named configurations ([C7](c07-presets.md) explains the format):
 
 | preset      | what it does                                                                                           |
 | ----------- | ------------------------------------------------------------------------------------------------------ |

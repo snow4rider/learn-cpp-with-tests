@@ -17,7 +17,9 @@ git clone <this repo> learn-cpp-with-tests && cd learn-cpp-with-tests
 cmake --preset dev && cmake --build --preset dev && ctest --preset dev
 ```
 
-You'll see chapter 00 build and pass, and the other chapters listed as *waiting for your test*. That's exactly right: nothing is written yet, and that's your job. Start with [chapter 00](docs/00-setup.md).
+You'll see chapter 00 build and pass, and the other chapters listed as *waiting for your test*. That's exactly right: nothing is written yet, and that's your job.
+
+Start with [Part C](docs/c01-first-project.md), which builds up CMake from nothing to CTest, so the build stops being magic. Already comfortable with CMake? Skip straight to [chapter 00](docs/00-setup.md).
 
 Want to see what finished looks like? Run `cmake --preset solutions && cmake --build --preset solutions && ctest --preset solutions`, which builds every finished chapter from `code/`.
 
@@ -31,6 +33,23 @@ Want to see what finished looks like? Run `cmake --preset solutions && cmake --b
 6. **Peek at `code/chNN_name/`** last, if you're stuck or want to compare.
 
 ## Chapters
+
+### Part C · CMake from scratch
+
+Each is a small standalone project: the C++ is given, the `CMakeLists.txt` is your exercise.
+
+| # | topic | you meet |
+| --- | ----- | -------- |
+| [C1](docs/c01-first-project.md) | First project | `project`, `add_executable`, configure vs build |
+| [C2](docs/c02-libraries-and-targets.md) | Libraries and targets | `add_library`, `PUBLIC`/`PRIVATE`/`INTERFACE` |
+| [C3](docs/c03-variables-and-options.md) | Variables and options | `set`, `option`, `-D`, build types, warnings |
+| [C4](docs/c04-subdirectories-and-functions.md) | Subdirectories and functions | `add_subdirectory`, `function`, `cmake_parse_arguments` |
+| [C5](docs/c05-ctest.md) | CTest | `enable_testing`, `add_test`, exit codes |
+| [C6](docs/c06-fetchcontent-googletest.md) | FetchContent and GoogleTest | `FetchContent`, `gtest_discover_tests` |
+| [C7](docs/c07-presets.md) | Presets | `CMakePresets.json` |
+| [C8](docs/c08-this-books-build.md) | How this book is built | `add_chapter`, `file(GLOB)`, this repo's build |
+
+### C++ with tests
 
 | # | topic | you meet |
 | --- | ----- | -------- |
@@ -52,6 +71,8 @@ Want to see what finished looks like? Run `cmake --preset solutions && cmake --b
 ```text
 exercises/chNN_name/   YOUR work: starts as just a CMakeLists.txt
 code/chNN_name/        the answer key: finished code and tests
+exercises/cmake/cNN_*/ Part C: the C++ is given, you write the CMake
+code/cmake/cNN_*/      Part C answer keys, each a standalone project
 docs/                  the chapters
 cmake/Chapter.cmake    add_chapter() helper
 CMakePresets.json      dev, solutions, asan, tsan
@@ -79,4 +100,4 @@ Once you've finished a chapter, try the reverse: delete your `.hpp`/`.cpp` but k
 
 ## Verified on
 
-GCC 13.3 and Clang 18.1 (Ubuntu 24.04), C++23 and C++20. Chapter 06 is skipped automatically where `std::expected` isn't available (Clang 18 with libstdc++ 13, or any C++20 build). **MSVC is untested.** GitHub Actions runs on every push: GCC 13 with the `dev`, `solutions`, `asan` and `tsan` presets, and Clang with `solutions`, all passing.
+GCC 13.3 and Clang 18.1 (Ubuntu 24.04), C++23 and C++20. Chapter 06 is skipped automatically where `std::expected` isn't available (Clang 18 with libstdc++ 13, or any C++20 build). **MSVC is untested.** GitHub Actions runs on every push: GCC 13 with the `dev`, `solutions`, `asan` and `tsan` presets, and Clang with `solutions`, plus every Part C project built and tested on its own, all passing.
