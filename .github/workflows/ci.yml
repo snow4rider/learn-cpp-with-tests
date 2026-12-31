@@ -12,7 +12,7 @@ jobs:
       matrix:
         preset: [dev, solutions, asan, tsan]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Lower ASLR entropy (GitHub runners break GCC sanitizers otherwise)
         if: matrix.preset == 'asan' || matrix.preset == 'tsan'
         run: sudo sysctl -w vm.mmap_rnd_bits=28
@@ -29,7 +29,7 @@ jobs:
   clang:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake --preset solutions -DLCT_WARNINGS_AS_ERRORS=ON
         env:
@@ -46,7 +46,7 @@ jobs:
       CC: gcc-13
       CXX: g++-13
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build and test every Part C answer key on its own
         run: |
           set -e
