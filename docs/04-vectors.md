@@ -1,4 +1,4 @@
-# 04 · Vectors and `span`
+# 04 · Vectors and iterators
 
 Your work: `exercises/ch04_vectors/` · Answer key: `code/ch04_vectors/`
 
@@ -8,11 +8,11 @@ Your work: `exercises/ch04_vectors/` · Answer key: `code/ch04_vectors/`
 >
 > **Think about:** Empty input, and a group with nothing in it.
 >
-> **You'll need:** `std::span`, and gMock matchers: `EXPECT_THAT(value, ElementsAre(...))` (your stub already links `GTest::gmock_main`). New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+> **You'll need:** `std::vector`, iterators (`begin()`, `end()`), and gMock matchers: `EXPECT_THAT(value, ElementsAre(...))` (your stub already links `GTest::gmock_main`). New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
 >
 > Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
-Go has arrays and slices. C++ has `std::array` (fixed size), `std::vector` (growable) and, since C++20, `std::span` (a *view* of any contiguous run of elements, like a Go slice that doesn't own anything).
+Go has arrays and slices. C++ has `std::array` (fixed size) and `std::vector` (growable). There is no slice type in C++17: to talk about *part* of a vector you use a pair of **iterators**, one pointing at the first element you want and one just past the last.
 
 This chapter also introduces **GoogleMock matchers**, the `EXPECT_THAT` style, which makes tests about collections far more readable.
 
@@ -28,15 +28,15 @@ TEST(Sum, AddsUpAVector) {
 Signature:
 
 ```cpp
-int sum(std::span<const int> numbers);
+int sum(const std::vector<int>& numbers);
 ```
 
-Why `span<const int>` instead of `const std::vector<int>&`? Because now callers can pass a vector, a `std::array`, a C array, or a *slice of a vector* without copying. Same trick as `string_view`.
+Why `const std::vector<int>&` and not plain `std::vector<int>`? Passing a vector by value copies every element. The `&` borrows the caller's vector instead, and `const` promises not to change it. (C++20 adds `std::span`, a view that also accepts arrays and slices, much as `string_view` does for text.)
 
 Stub it to return `0`, watch it fail (`Which is: 0` vs `15`), then:
 
 ```cpp
-int sum(std::span<const int> numbers) {
+int sum(const std::vector<int>& numbers) {
   int total = 0;
   for (int n : numbers) total += n;
   return total;
@@ -53,7 +53,7 @@ TEST(Sum, EmptyIsZero) {
 }
 ```
 
-`{}` converts to an empty span. Passes. Edge cases first: they're where the bugs live.
+`{}` makes an empty vector. Passes. Edge cases first: they're where the bugs live.
 
 ## Refactor
 
@@ -62,12 +62,12 @@ The standard library already has this:
 ```cpp
 #include <numeric>
 
-int sum(std::span<const int> numbers) {
+int sum(const std::vector<int>& numbers) {
   return std::accumulate(numbers.begin(), numbers.end(), 0);
 }
 ```
 
-Tests still green, one line, no hand-rolled loop. (Gotcha: the `0` is an `int`, so the total is `int`. Pass `0.0` for doubles, or you'll silently truncate. Worth a test in the exercises.)
+`numbers.begin()` and `numbers.end()` are that pair of iterators: "from the first element to just past the last". Tests still green, one line, no hand-rolled loop. (Gotcha: the `0` is an `int`, so the total is `int`. Pass `0.0` for doubles, or you'll silently truncate. Worth a test in the exercises.)
 
 ## Red: `sum_all_tails`
 
@@ -92,15 +92,17 @@ std::vector<int> sum_all_tails(const std::vector<std::vector<int>>& groups) {
   std::vector<int> totals;
   totals.reserve(groups.size());
   for (const auto& group : groups) {
-    totals.push_back(sum(std::span<const int>(group).subspan(1)));
+    totals.push_back(std::accumulate(std::next(group.begin()), group.end(), 0));
   }
   return totals;
 }
 ```
 
+`std::next(it)` (from `<iterator>`) gives the iterator one step further on, so this range starts at the *second* element. That's C++17's slice: nothing is copied, you only say where to start and stop.
+
 ## The crash you didn't test for
 
-Run it with an empty inner vector. `subspan(1)` on an empty span is undefined behaviour. So add the test:
+Run it with an empty inner vector. Stepping past the end of an empty vector is undefined behaviour: `std::next(group.begin())` is already beyond `group.end()`, so `accumulate` never meets its stopping point. So add the test:
 
 ```cpp
 TEST(SumAllTails, EmptyVectorGivesZero) {
@@ -111,10 +113,10 @@ TEST(SumAllTails, EmptyVectorGivesZero) {
 (That second element is 4 + 5, the tail of `{3, 4, 5}`.) Make it pass with a guard:
 
 ```cpp
-totals.push_back(group.empty() ? 0 : sum(std::span<const int>(group).subspan(1)));
+totals.push_back(group.empty() ? 0 : std::accumulate(std::next(group.begin()), group.end(), 0));
 ```
 
-Run this test *before* adding the guard. It crashes (on GCC 13, configure with `cmake --preset dev -DLCT_SANITIZE=ON` and you get an AddressSanitizer SEGV report pointing into `std::accumulate`; run plain `cmake --preset dev` afterwards to turn it off). A crash with a stack trace beats a silently wrong answer, and sanitizers earn their keep here.
+Run this test *before* adding the guard. It crashes. Configure with `cmake --preset dev -DLCT_SANITIZE=ON` and you get a report naming the problem (Apple Clang says `applying non-zero offset 4 to null pointer`; other compilers word it differently; run plain `cmake --preset dev` afterwards to turn it off). A crash with a stack trace beats a silently wrong answer, and sanitizers earn their keep here.
 
 ## Break it on purpose
 
@@ -128,7 +130,7 @@ One more check: Did you test empty input at both levels: an empty list, and an e
 
 ## What you learned
 
-- `std::vector`, `std::span`, and when to take each.
+- `const std::vector<T>&` to read a vector without copying it; a pair of iterators for part of one.
 - `std::accumulate`, and the type of its initial value matters.
 - gMock matchers: `EXPECT_THAT(x, ElementsAre(...))`.
 - Slicing something that might be empty is a bug magnet; write the empty test.

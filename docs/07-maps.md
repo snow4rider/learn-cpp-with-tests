@@ -12,7 +12,7 @@ Your work: `exercises/ch07_maps/` · Answer key: `code/ch07_maps/`
 >
 > Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
-C++ has two map types: `std::map` (sorted, tree) and `std::unordered_map` (hash). We'll build a tiny dictionary around `std::unordered_map` and meet `std::optional` and a famous trap.
+C++ has two map types: `std::map` (sorted, tree) and `std::unordered_map` (hash). We'll build a tiny dictionary around `std::unordered_map` and meet a second use for `std::optional` and a famous trap.
 
 ## Search
 
@@ -103,9 +103,9 @@ Our errors are small types derived from `std::runtime_error`, so you can catch t
 
 `update` and `remove` both repeat "look it up, throw if missing". Two copies is not enough to justify extracting a helper; wait for a third. The tests make either choice safe.
 
-## Why exceptions here but `expected` in chapter 06?
+## Why exceptions here but a returned error in chapter 06?
 
-Honestly, either would do, and that's the point: pick one idiom per API and stay consistent. Exercise 2 asks you to swap.
+Honestly, either would do, and that's the point: pick one idiom per API and stay consistent. Exercise 1 asks you to swap.
 
 ## Break it on purpose
 
@@ -128,6 +128,6 @@ One more check: Is every failure case (duplicate, missing) tested on its own, an
 
 ## Exercises
 
-1. Swap the exception-based errors for `std::expected<void, DictionaryError>`. Rewrite the tests. Which do you prefer?
+1. Swap the exception-based errors for a returned `std::optional<DictionaryError>`, as in chapter 06. Rewrite the tests. Which do you prefer?
 2. Try changing `unordered_map` to `std::map`. Do any tests change? (They shouldn't: that's what tests are for.) Add a `words()` method returning keys: what order do you get from each?
 3. Add case-insensitive lookup. Where does the complexity belong: in `Dictionary` or in a custom key type?

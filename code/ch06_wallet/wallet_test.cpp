@@ -19,9 +19,9 @@ TEST(Wallet, WithdrawDecreasesBalance) {
   Wallet wallet;
   wallet.deposit(Bitcoin{20});
 
-  const auto result = wallet.withdraw(Bitcoin{10});
+  const auto error = wallet.withdraw(Bitcoin{10});
 
-  ASSERT_TRUE(result.has_value());
+  EXPECT_FALSE(error.has_value());
   EXPECT_EQ(wallet.balance().value, 10);
 }
 
@@ -29,9 +29,8 @@ TEST(Wallet, OverdraftFailsAndLeavesBalanceAlone) {
   Wallet wallet;
   wallet.deposit(Bitcoin{20});
 
-  const auto result = wallet.withdraw(Bitcoin{100});
+  const auto error = wallet.withdraw(Bitcoin{100});
 
-  ASSERT_FALSE(result.has_value());
-  EXPECT_EQ(result.error(), WalletError::InsufficientFunds);
+  EXPECT_EQ(error, WalletError::InsufficientFunds);
   EXPECT_EQ(wallet.balance().value, 20);
 }

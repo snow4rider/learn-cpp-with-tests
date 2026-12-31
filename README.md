@@ -1,6 +1,6 @@
 # Learn C++ with Tests
 
-A hands-on, test-driven tour of modern C++ (C++23), CMake and GoogleTest, inspired by [Learn Go with Tests](https://quii.gitbook.io/learn-go-with-tests).
+A hands-on, test-driven tour of modern C++ (C++17), CMake and GoogleTest, inspired by [Learn Go with Tests](https://quii.gitbook.io/learn-go-with-tests).
 
 The point is to learn to **write meaningful tests**. In every chapter *you* write the test first, watch it fail, make it pass, and clean up. Each chapter is about thirty minutes, tells you the behaviour to build, and ends with a way to check that your tests are any good.
 
@@ -57,9 +57,9 @@ Each is a small standalone project: the C++ is given, the `CMakeLists.txt` is yo
 | [01](docs/01-hello.md) | Hello, world | your first red bar, `TEST`, `EXPECT_EQ` |
 | [02](docs/02-integers.md) | Integers | red/green/refactor, headers vs sources |
 | [03](docs/03-iteration.md) | Iteration | `for`, `string_view`, `EXPECT_THROW` |
-| [04](docs/04-vectors.md) | Vectors and span | `vector`, `span`, gMock matchers |
+| [04](docs/04-vectors.md) | Vectors and iterators | `vector`, iterators, gMock matchers |
 | [05](docs/05-shapes.md) | Shapes | `virtual`, `override`, `TEST_P` |
-| [06](docs/06-wallet.md) | Wallet | `const`, references, `std::expected` |
+| [06](docs/06-wallet.md) | Wallet | `const`, references, errors as values |
 | [07](docs/07-maps.md) | Maps | `unordered_map`, `optional`, structured bindings |
 | [08](docs/08-dependency-injection.md) | Dependency injection | `std::ostream&`, `ostringstream` |
 | [09](docs/09-mocking.md) | Mocking | gMock, test doubles, ordering |
@@ -88,7 +88,7 @@ ctest --preset dev --output-on-failure    # show output of failing tests
 cmake --preset solutions                  # the finished answer key
 cmake --preset asan                       # answer key + AddressSanitizer + UBSan
 cmake --preset tsan                       # answer key + ThreadSanitizer
-cmake --preset dev -DLCT_CXX_STANDARD=20  # older standard (chapter 06 skips itself)
+cmake --preset dev -DLCT_CXX_STANDARD=20  # build with a newer standard
 cmake --preset dev -DLCT_WARNINGS_AS_ERRORS=ON
 ```
 
@@ -100,4 +100,4 @@ Once you've finished a chapter, try the reverse: delete your `.hpp`/`.cpp` but k
 
 ## Verified on
 
-GCC 13.3 and Clang 18.1 (Ubuntu 24.04), C++23 and C++20. Chapter 06 is skipped automatically where `std::expected` isn't available (Clang 18 with libstdc++ 13, or any C++20 build). **MSVC is untested.** GitHub Actions runs on every push: GCC 13 with the `dev`, `solutions`, `asan` and `tsan` presets, and Clang with `solutions`, plus every Part C project built and tested on its own, all passing.
+Apple Clang 21 (macOS), C++17. **MSVC is untested.** GitHub Actions runs on every push: GCC 13 with the `dev`, `solutions`, `asan` and `tsan` presets, and Clang with `solutions`, plus every Part C project built and tested on its own.

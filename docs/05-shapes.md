@@ -78,7 +78,7 @@ INSTANTIATE_TEST_SUITE_P(
     ::testing::Values(
         ShapeCase{"rectangle", std::make_shared<Rectangle>(12.0, 6.0), 72.0, 36.0},
         ShapeCase{"circle", std::make_shared<Circle>(10.0),
-                  std::numbers::pi * 100.0, std::numbers::pi * 20.0},
+                  314.1592653589793, 62.83185307179586},
         ShapeCase{"triangle", std::make_shared<Triangle>(3.0, 4.0, 5.0), 6.0, 12.0},
         ShapeCase{"isosceles", std::make_shared<Triangle>(5.0, 5.0, 6.0), 12.0, 16.0}),
     [](const ::testing::TestParamInfo<ShapeCase>& info) { return info.param.name; });
@@ -92,15 +92,19 @@ AllShapes/ShapeTest.ComputesArea/circle
 
 The lambda in the fourth argument is the *name generator*: it turns each row into that readable test name instead of `ComputesArea/1`. (The little `PrintTo` function in the test file is a separate thing: it makes a failure message print `circle` instead of a hex dump of bytes.)
 
-Why `shared_ptr`? `INSTANTIATE_TEST_SUITE_P` copies parameters, and an abstract `Shape` can't be copied by value, so we hold shapes by pointer. `std::numbers::pi` (C++20) replaces the old `M_PI` macro.
+Why `shared_ptr`? `INSTANTIATE_TEST_SUITE_P` copies parameters, and an abstract `Shape` can't be copied by value, so we hold shapes by pointer. The circle's expected values are written out as plain numbers (100π and 20π), so a typo in the implementation's `pi` can't hide in the test too.
 
 ## Doing the geometry: red, green, repeat
 
 Add the circle row first. Red (no `Circle` yet). Green:
 
 ```cpp
-double Circle::area() const { return std::numbers::pi * radius_ * radius_; }
+constexpr double pi = 3.14159265358979323846;
+
+double Circle::area() const { return pi * radius_ * radius_; }
 ```
+
+C++17 has no standard pi: `M_PI` is a common extension, not part of the language, and `std::numbers::pi` only arrives in C++20. A `constexpr` constant in `shapes.cpp` does the job.
 
 Then the triangle. Its area uses Heron's formula: with semi-perimeter `s = (a+b+c)/2`, area is `sqrt(s(s-a)(s-b)(s-c))`. A 3-4-5 triangle gives 6, easy to check by hand, so it makes a good *first* case. But use *two* different triangles: 3-4-5 alone is too forgiving (see "Break it on purpose"), so we add a 5-5-6 isosceles triangle whose area, 12, you can also check by hand.
 

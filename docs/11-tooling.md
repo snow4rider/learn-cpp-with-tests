@@ -47,19 +47,19 @@ Triaging that output is exercise 1.
 
 `.github/workflows/ci.yml` runs on every push:
 
-1. GCC `dev` (chapter 00 plus your exercises) and `solutions` (the full answer key), C++23, warnings as errors
+1. GCC `dev` (chapter 00 plus your exercises) and `solutions` (the full answer key), C++17, warnings as errors
 2. GCC with `asan`
 3. GCC with `tsan`
-4. Clang `solutions` build + tests (chapter 06 is skipped automatically if its standard library lacks `std::expected`)
+4. Clang `solutions` build + tests
 5. Every Part C answer key (`code/cmake/c*`) configured, built and tested on its own, plus C7 through its presets
 
 On your own fork, the `dev` job treats warnings as errors, so a half-finished exercise (an unused parameter in a stub, say) turns CI red. That is CI doing its job: fix the warning, or push when you are green.
 
 Nothing exotic: it calls the same presets you run locally. If it passes on your machine with the presets, it should pass in CI, and **that's the whole reason for presets.**
 
-> The sanitizer jobs lower ASLR entropy first (`vm.mmap_rnd_bits=28`), because GitHub's runners otherwise break GCC's sanitizers. That workflow has never actually run: we couldn't push from where we wrote it.
+> The sanitizer jobs lower ASLR entropy first (`vm.mmap_rnd_bits=28`), because GitHub's runners otherwise break GCC's sanitizers.
 >
-> We verified these configurations locally on GCC 13 and Clang 18. We did not test MSVC, and CI doesn't include it. Treat Windows as unverified.
+> GCC 13 and Clang are covered by CI; the C++17 edition was also checked locally on Apple Clang 21. We did not test MSVC, and CI doesn't include it. Treat Windows as unverified.
 
 ## Where to go next
 
@@ -68,10 +68,10 @@ You now have the whole loop: write a test, watch it fail, make it pass, refactor
 - **Google Benchmark** for performance tests (the Go book's iteration chapter uses benchmarks).
 - **Property-based testing** (e.g. RapidCheck) for "for all inputs" claims.
 - **Death tests**: `EXPECT_DEATH` for code that must crash on contract violations.
-- Rewrite an earlier chapter using `std::ranges` or concepts, with your tests as the safety net.
+- Rewrite an earlier chapter in C++20 (`-DLCT_CXX_STANDARD=20`) using `std::span`, `std::ranges` or concepts, with your tests as the safety net.
 
 ## Exercises
 
 1. Run clang-tidy yourself. Fix the genuine findings (`[[nodiscard]]`, braces) one by one, re-running the tests after each. Suppress the false positive with a comment explaining why.
-2. Add a CI job with `-DLCT_CXX_STANDARD=20` to cover older compilers. What do you learn when one fails?
+2. Add a CI job with `-DLCT_CXX_STANDARD=20` to check the code also builds under a newer standard. What would you learn if it failed?
 3. Add `--gtest_repeat=100 --gtest_shuffle` to a CI step. Does it flush out any order dependence or flakiness? (It's a cheap way to test your tests.)

@@ -81,7 +81,7 @@ cmake --preset asan && cmake --build --preset asan && ctest --preset asan
 
 Want warnings to be errors? `cmake --preset dev -DLCT_WARNINGS_AS_ERRORS=ON`.
 
-Want C++20 instead of 23? `-DLCT_CXX_STANDARD=20`. Only chapter 06 needs 23 and it skips itself cleanly otherwise.
+The book is written in C++17. Want to build with a newer standard? `-DLCT_CXX_STANDARD=20`. The value sticks in the build folder until you pass another one.
 
 ## What you learned
 

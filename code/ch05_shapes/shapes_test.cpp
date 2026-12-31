@@ -3,7 +3,6 @@
 #include <gtest/gtest.h>
 
 #include <memory>
-#include <numbers>
 #include <string>
 
 namespace {
@@ -37,7 +36,7 @@ INSTANTIATE_TEST_SUITE_P(
     ::testing::Values(
         ShapeCase{"rectangle", std::make_shared<Rectangle>(12.0, 6.0), 72.0, 36.0},
         ShapeCase{"circle", std::make_shared<Circle>(10.0),
-                  std::numbers::pi * 100.0, std::numbers::pi * 20.0},
+                  314.1592653589793, 62.83185307179586},
         ShapeCase{"triangle", std::make_shared<Triangle>(3.0, 4.0, 5.0), 6.0, 12.0},
         ShapeCase{"isosceles", std::make_shared<Triangle>(5.0, 5.0, 6.0), 12.0, 16.0}),
     [](const ::testing::TestParamInfo<ShapeCase>& info) { return info.param.name; });

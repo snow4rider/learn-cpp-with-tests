@@ -4,7 +4,7 @@ Your work: `exercises/cmake/c03_options/` · Answer key: `code/cmake/c03_options
 
 > **Your turn.** Same files as C2. Write a `CMakeLists.txt` that builds `greet` and `hello` as before, and also:
 >
-> - uses C++20, and refuses to build if the compiler can't do it;
+> - uses C++17, and refuses to build if the compiler can't do it;
 > - turns on warnings for both targets (`-Wall -Wextra -Wpedantic`, or `/W4` on MSVC);
 > - has an option `HELLO_WARNINGS_AS_ERRORS`, off by default, that makes warnings errors;
 > - prints the build type while configuring, and defaults to `Debug`.
@@ -18,7 +18,7 @@ This is the chapter where CMake starts to look like a language.
 ## Variables
 
 ```cmake
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 message(STATUS "Standard: ${CMAKE_CXX_STANDARD}")
 ```
 
@@ -27,12 +27,12 @@ message(STATUS "Standard: ${CMAKE_CXX_STANDARD}")
 ## The C++ standard
 
 ```cmake
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 ```
 
-The first line asks for C++20. Without the second, CMake quietly falls back to an older standard if the compiler lacks C++20; with it, configure fails instead. The third asks for plain `-std=c++20`, not GNU's `-std=gnu++20` dialect. Set these before `add_library`/`add_executable`: targets read them when they're created.
+The first line asks for C++17. Without the second, CMake quietly falls back to an older standard if the compiler lacks C++17; with it, configure fails instead. The third asks for plain `-std=c++17`, not GNU's `-std=gnu++17` dialect. Set these before `add_library`/`add_executable`: targets read them when they're created.
 
 ## Options and the cache
 
@@ -90,7 +90,7 @@ Writing the same block for every target is already getting tiresome. The next ch
 ## Break it on purpose
 
 - Configure once with `-DHELLO_WARNINGS_AS_ERRORS=ON`, then again with no `-D` at all. Is it still on? Where is that remembered?
-- Set `CMAKE_CXX_STANDARD` *after* `add_library`. Does `greet` still get C++20? (Look at the compile command: `cmake --build build/c03 --verbose`.)
+- Set `CMAKE_CXX_STANDARD` *after* `add_library`. Does `greet` still get the `-std=c++17` flag? (Look at the compile command: `cmake --build build/c03 --verbose`.)
 - Make the warning flags `PUBLIC`. What changes for `hello`?
 
 ## What you learned
@@ -102,6 +102,6 @@ Writing the same block for every target is already getting tiresome. The next ch
 ## Exercises
 
 1. Add an option `HELLO_SHOUT` that, when on, defines a macro with `target_compile_definitions(greet PRIVATE HELLO_SHOUT)`; make `greet()` return upper case when it's defined.
-2. Run `cmake --build build/c03 --verbose` and find the `-Wall` and `-std=c++20` flags in the compile command.
+2. Run `cmake --build build/c03 --verbose` and find the `-Wall` and `-std=c++17` flags in the compile command.
 
 Next: [C4 · Subdirectories and functions](c04-subdirectories-and-functions.md).

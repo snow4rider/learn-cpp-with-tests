@@ -33,7 +33,7 @@ g++ --version   # or clang++
 
 ## Why a build system at all?
 
-You could compile `main.cpp` by hand: `g++ -std=c++20 main.cpp -o hello`. That's fine for one file. With ten files, three libraries, warnings, a test framework and two compilers it isn't, and the command differs on every platform (MSVC doesn't even spell its flags the same way).
+You could compile `main.cpp` by hand: `g++ -std=c++17 main.cpp -o hello`. That's fine for one file. With ten files, three libraries, warnings, a test framework and two compilers it isn't, and the command differs on every platform (MSVC doesn't even spell its flags the same way).
 
 CMake doesn't compile anything itself. You describe **what** to build in `CMakeLists.txt`, and CMake writes the real build files for whatever tool your machine has (Makefiles, Ninja, a Visual Studio solution). That tool is called the **generator**.
 

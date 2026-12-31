@@ -1,20 +1,18 @@
-# 06 · Wallet: references, const, and `std::expected`
+# 06 · Wallet: references, const, and errors as values
 
-Your work: `exercises/ch06_wallet/` · Answer key: `code/ch06_wallet/` (needs **C++23**)
+Your work: `exercises/ch06_wallet/` · Answer key: `code/ch06_wallet/`
 
 > **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch06_wallet/`: `wallet_test.cpp`, `wallet.hpp`, `wallet.cpp`.
 >
-> **Behaviour:** A wallet that holds an amount of a bitcoin-like type, accepts deposits, and allows withdrawals. A withdrawal bigger than the balance must be refused and must leave the balance alone. (Needs C++23.)
+> **Behaviour:** A wallet that holds an amount of a bitcoin-like type, accepts deposits, and allows withdrawals. A withdrawal bigger than the balance must be refused and must leave the balance alone.
 >
 > **Think about:** What does the wallet look like *after* a failed withdrawal?
 >
-> **You'll need:** `std::expected` (C++23), `ASSERT_TRUE(result.has_value())` and `result.error()`. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
+> **You'll need:** `std::optional` (a value or nothing: `has_value()`, `std::nullopt`) and `enum class`. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
 >
 > Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 This chapter covers three things Go people trip over: C++ **copies by default**, `const` is a promise the compiler enforces, and errors have more than one idiom.
-
-> If your toolchain has no `std::expected`, this chapter's CMake detects that and skips it, and the rest of the book still builds. GCC 13+ works. Clang needs libc++ or a newer libstdc++ (Clang 18 on libstdc++ 13 does not expose it; we checked).
 
 ## A wallet that deposits
 
@@ -71,9 +69,9 @@ TEST(Wallet, WithdrawDecreasesBalance) {
   Wallet wallet;
   wallet.deposit(Bitcoin{20});
 
-  const auto result = wallet.withdraw(Bitcoin{10});
+  const auto error = wallet.withdraw(Bitcoin{10});
 
-  ASSERT_TRUE(result.has_value());
+  EXPECT_FALSE(error.has_value());
   EXPECT_EQ(wallet.balance().value, 10);
 }
 
@@ -81,10 +79,9 @@ TEST(Wallet, OverdraftFailsAndLeavesBalanceAlone) {
   Wallet wallet;
   wallet.deposit(Bitcoin{20});
 
-  const auto result = wallet.withdraw(Bitcoin{100});
+  const auto error = wallet.withdraw(Bitcoin{100});
 
-  ASSERT_FALSE(result.has_value());
-  EXPECT_EQ(result.error(), WalletError::InsufficientFunds);
+  EXPECT_EQ(error, WalletError::InsufficientFunds);
   EXPECT_EQ(wallet.balance().value, 20);
 }
 ```
@@ -93,10 +90,12 @@ Red: stub `withdraw` so it always succeeds and the overdraft test fails:
 
 ```
 [ RUN      ] Wallet.OverdraftFailsAndLeavesBalanceAlone
-code/ch06_wallet/wallet_test.cpp:27: Failure
-Value of: result.has_value()
-  Actual: true
-Expected: false
+code/ch06_wallet/wallet_test.cpp:34: Failure
+Expected equality of these values:
+  error
+    Which is: (nullopt)
+  WalletError::InsufficientFunds
+    Which is: 4-byte object <00-00 00-00>
 
 [  FAILED  ] Wallet.OverdraftFailsAndLeavesBalanceAlone (0 ms)
 ```
@@ -107,21 +106,31 @@ Go returns `(value, error)`. C++ gives you choices:
 |-------|----------|
 | exceptions | truly exceptional failures, deep call stacks |
 | `bool` / error code | tiny APIs, C interop |
-| `std::expected<T, E>` (C++23) | *expected* failures the caller must handle |
+| `std::optional<Error>` | *expected* failures of an operation that returns nothing else |
 
-An overdraft is an ordinary business outcome, not an exceptional event, so `std::expected<void, WalletError>` fits. It either holds "success, no value" or a `WalletError`:
+An overdraft is an ordinary business outcome, not an exceptional event, so we return a `std::optional<WalletError>`: either a `WalletError`, or `std::nullopt` for "nothing went wrong". It reads like Go's `err`, with `std::nullopt` playing `nil`:
 
 ```cpp
 enum class WalletError { InsufficientFunds };
 
-std::expected<void, WalletError> Wallet::withdraw(Bitcoin amount) {
+std::optional<WalletError> Wallet::withdraw(Bitcoin amount) {
   if (amount.value > balance_.value) {
-    return std::unexpected(WalletError::InsufficientFunds);
+    return WalletError::InsufficientFunds;
   }
   balance_.value -= amount.value;
-  return {};
+  return std::nullopt;
 }
 ```
+
+At the call site, C++17's `if` with an initializer even looks like Go's `if err := ...; err != nil`:
+
+```cpp
+if (const auto error = wallet.withdraw(Bitcoin{100}); error.has_value()) {
+  // handle *error
+}
+```
+
+Mind the direction: a *full* optional means *failure* here. That's why the tests call the variable `error`, not `result`. (C++23 adds `std::expected<T, E>`, which holds either a value or an error, for functions that need to return both kinds.)
 
 Notice the second test also checks the balance **didn't change**. Failure paths are where state gets corrupted, so test the aftermath.
 
@@ -142,11 +151,11 @@ One more check: After a failed withdrawal, did you check the *state* of the wall
 
 - C++ copies by default; use `const T&` for big things you only read.
 - `const` member functions are a checked promise.
-- `std::expected<T, E>` for recoverable, expected failures; exceptions for the exceptional.
+- Return an error as a value (`std::optional<Error>`) for recoverable, expected failures; exceptions for the exceptional.
 - Test the *state after* a failure, not just that it failed.
 
 ## Exercises
 
 1. Make `withdraw` reject negative amounts with a second `WalletError`. Test first.
 2. Rewrite `withdraw` to throw an exception instead (`class InsufficientFunds : public std::runtime_error`). Rewrite the tests with `EXPECT_THROW`. Which version reads better at the call site?
-3. Give `Bitcoin` an `operator==` (a defaulted `operator<=>` works too) so tests can compare whole `Bitcoin`s, then add a `PrintTo` so a failing comparison prints `10 BTC` instead of raw bytes.
+3. Give `Bitcoin` an `operator==` so tests can compare whole `Bitcoin`s, then add a `PrintTo` so a failing comparison prints `10 BTC` instead of raw bytes.

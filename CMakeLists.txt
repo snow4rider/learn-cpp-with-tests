@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 project(learn_cpp_with_tests LANGUAGES CXX)
 
-set(LCT_CXX_STANDARD 23 CACHE STRING "C++ standard (20 works for everything except chapter 06)")
+set(LCT_CXX_STANDARD 17 CACHE STRING "C++ standard (17 or newer)")
 option(LCT_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 option(LCT_SANITIZE "Build with AddressSanitizer + UBSan" OFF)
 option(LCT_CLANG_TIDY "Run clang-tidy on chapter code while building" OFF)

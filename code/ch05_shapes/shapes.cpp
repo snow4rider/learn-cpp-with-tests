@@ -1,13 +1,16 @@
 #include "shapes.hpp"
 
 #include <cmath>
-#include <numbers>
+
+namespace {
+constexpr double pi = 3.14159265358979323846;
+}  // namespace
 
 double Rectangle::area() const { return width_ * height_; }
 double Rectangle::perimeter() const { return 2.0 * (width_ + height_); }
 
-double Circle::area() const { return std::numbers::pi * radius_ * radius_; }
-double Circle::perimeter() const { return 2.0 * std::numbers::pi * radius_; }
+double Circle::area() const { return pi * radius_ * radius_; }
+double Circle::perimeter() const { return 2.0 * pi * radius_; }
 
 double Triangle::perimeter() const { return a_ + b_ + c_; }
 double Triangle::area() const {

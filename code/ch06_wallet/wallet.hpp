@@ -1,6 +1,6 @@
 #pragma once
 
-#include <expected>
+#include <optional>
 
 struct Bitcoin {
   int value;
@@ -12,7 +12,8 @@ class Wallet {
  public:
   void deposit(Bitcoin amount);
   Bitcoin balance() const;
-  std::expected<void, WalletError> withdraw(Bitcoin amount);
+  // Returns the error, or std::nullopt if the withdrawal succeeded.
+  std::optional<WalletError> withdraw(Bitcoin amount);
 
  private:
   Bitcoin balance_{0};

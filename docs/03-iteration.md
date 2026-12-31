@@ -127,5 +127,5 @@ One more check: Is there a test for each boundary (zero, one, many, negative)? D
 ## Exercises
 
 1. Write a test for `repeat("abc", 1)`.
-2. Rewrite `repeat` using `std::views::iota` or `std::fill_n`. Do the tests still pass? (They should; that's the point.)
+2. Rewrite `repeat` using `std::fill_n` or `std::generate_n`. Do the tests still pass? (They should; that's the point.)
 3. Take `count` as `std::size_t` instead. What happens to `repeat("x", -1)`? Should your negative-input test still exist?

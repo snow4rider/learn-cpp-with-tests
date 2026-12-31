@@ -60,7 +60,7 @@ Open each file beside this page.
 ### `CMakeLists.txt`
 
 - `cmake_minimum_required`, `project`: C1.
-- `set(LCT_CXX_STANDARD 23 CACHE STRING …)`: a cache variable (C3) with a description, made with `set(... CACHE ...)` instead of `option()` because it holds a value, not on/off. Then `set(CMAKE_CXX_STANDARD ${LCT_CXX_STANDARD})`.
+- `set(LCT_CXX_STANDARD 17 CACHE STRING …)`: a cache variable (C3) with a description, made with `set(... CACHE ...)` instead of `option()` because it holds a value, not on/off. Then `set(CMAKE_CXX_STANDARD ${LCT_CXX_STANDARD})`.
 - `option(LCT_WARNINGS_AS_ERRORS …)`, `option(LCT_SANITIZE …)`, `option(LCT_SOLUTIONS …)` and the rest: C3. `LCT` is the project's prefix.
 - `if(LCT_SANITIZE) add_compile_options(...) add_link_options(...)`: the one place the book sets flags **globally**, on purpose. A sanitizer has to be in every object file, GoogleTest's included, or it reports nonsense.
 - `FetchContent_Declare(googletest …)`: C6, word for word. `INSTALL_GTEST OFF` is another of GoogleTest's options, to skip its install rules.

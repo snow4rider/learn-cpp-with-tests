@@ -98,4 +98,4 @@ One more check: Does a test prove the greeting went to the stream you passed in,
 
 1. Add a second parameter: `greet(out, name, greeting)`. Test-drive a default of `"Hello"`.
 2. Do the same for input: write `std::string read_name(std::istream&)` and test it with `std::istringstream`.
-3. Write `greet` so it works with `std::format` and a template over any stream type. Is the extra complexity worth it over plain `std::ostream&`?
+3. Write `greet` as a template over any stream type. Is the extra complexity worth it over plain `std::ostream&`?

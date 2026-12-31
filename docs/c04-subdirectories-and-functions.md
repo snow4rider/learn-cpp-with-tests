@@ -21,7 +21,7 @@ One `CMakeLists.txt` for a whole project gets long. Real projects give each fold
 cmake_minimum_required(VERSION 3.21)
 project(hello LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
