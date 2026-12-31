@@ -2,9 +2,29 @@
 
 Your work: `exercises/ch01_hello/` · Answer key: `code/ch01_hello/`
 
-## Red
+## What is test-driven development?
 
-The rule of this book: **the test comes first, and you watch it fail.** A test you never saw fail might not test anything.
+Test-driven development (TDD) means writing the test before the code it tests. You work in a short loop:
+
+1. **Red.** Write one small test for behaviour that doesn't exist yet. Run it and watch it fail.
+2. **Green.** Write the least code that makes it pass.
+3. **Refactor.** Clean up the code while the tests stay green.
+
+Then go round again with the next small piece of behaviour. Each lap should take minutes.
+
+## Why it matters
+
+- **You know the test works.** A test you never saw fail might not test anything. Watching it go red, then green, shows that it notices the difference.
+- **You decide what the code should do first.** To write `EXPECT_EQ(hello(), "Hello, world")` you have to pick a name, the arguments and the result before you think about how it works inside.
+- **You use your code before you build it.** If the test is awkward to write, the function will be awkward to call, and nothing is written yet, so changing it is cheap.
+- **You can change code without fear.** Every behaviour you built has a test, so a refactor that breaks something tells you straight away.
+- **Bugs have fewer places to hide.** When a test that passed two minutes ago fails, the cause is almost always in the few lines you just wrote.
+
+TDD won't catch everything. It only checks the cases you thought of, and it takes practice before it feels quick. That's why we start with a function so small that the loop is the only new thing to learn.
+
+The rule of this book: **the test comes first, and you watch it fail.**
+
+## Red
 
 Here's the test (`hello_test.cpp`):
 
