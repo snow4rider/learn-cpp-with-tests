@@ -1,8 +1,13 @@
 # Learn C++ with Tests
 
-A hands-on, test-driven tour of modern C++ (C++17), CMake and GoogleTest, inspired by [Learn Go with Tests](https://quii.gitbook.io/learn-go-with-tests).
+A hands-on tour of CMake, GoogleTest and test-driven modern C++ (C++17), inspired by [Learn Go with Tests](https://quii.gitbook.io/learn-go-with-tests).
 
-The point is to learn to **write meaningful tests**. In every chapter *you* write the test first, watch it fail, make it pass, and clean up. Each chapter is about thirty minutes, tells you the behaviour to build, and ends with a way to check that your tests are any good.
+The point is to learn to **write meaningful tests**. The book has two parts, in this order:
+
+1. **CMake from scratch (C1 to C8).** You build up from a three-line `CMakeLists.txt` to CTest, GoogleTest and this book's own build, so the build stops being magic. The C++ is given and *you* write the CMake.
+2. **C++ with tests (00 to 11).** Chapter 00 checks your setup and chapter 01 explains test-driven development and why it matters. From there *you* write the test first, watch it fail, make it pass, and clean up.
+
+Each chapter is about thirty minutes and tells you what to build. Already comfortable with CMake? Skip straight to [chapter 00](docs/00-setup.md).
 
 ## What you need
 
@@ -12,31 +17,44 @@ The point is to learn to **write meaningful tests**. In every chapter *you* writ
 
 ## Quick start
 
+Work in your own fork, so you have a copy to commit your exercises to.
+
+1. [**Fork this repo**](https://github.com/snow4rider/learn-cpp-with-tests/fork) on GitHub.
+2. Clone **your fork** (put your GitHub username in the URL):
+
 ```sh
-git clone <this repo> learn-cpp-with-tests && cd learn-cpp-with-tests
+git clone https://github.com/<your-username>/learn-cpp-with-tests.git
+cd learn-cpp-with-tests
+```
+
+3. Check that everything builds:
+
+```sh
 cmake --preset dev && cmake --build --preset dev && ctest --preset dev
 ```
 
 You'll see chapter 00 build and pass, and the other chapters listed as *waiting for your test*. That's exactly right: nothing is written yet, and that's your job.
 
-Start with [Part C](docs/c01-first-project.md), which builds up CMake from nothing to CTest, so the build stops being magic. Already comfortable with CMake? Skip straight to [chapter 00](docs/00-setup.md).
+Now start with [C1](docs/c01-first-project.md). As you finish exercises, commit and push them to your fork. To have CI check them too, enable workflows in your fork's **Actions** tab.
 
 Want to see what finished looks like? Run `cmake --preset solutions && cmake --build --preset solutions && ctest --preset solutions`, which builds every finished chapter from `code/`.
 
 ## How each chapter works
 
+These steps describe the C++ chapters. Part C works the same way, except that you write the CMake files in `exercises/cmake/cNN_name/`, and each chapter's **Your turn** gives the commands to check them.
+
 1. **Read the walkthrough**: it builds one solution, test by test.
 2. **Go to "Your turn"** near the bottom: it says what to build, and which files the build expects in `exercises/chNN_name/`. Work from that, not by copying the walkthrough. Your names and tests will differ from mine, and that's fine.
 3. **Write the test first.** Make it fail for the right reason (a missing file, a compile error, a wrong answer), and read the message.
 4. **Make it pass** with the least code you can, then **refactor** while it stays green.
-5. **Break it on purpose.** Right after "Your turn", each chapter lists ways to sabotage your own implementation. Every sabotage should turn a test red. One that doesn't is a hole in your tests.
+5. **Break it on purpose.** Right after "Your turn", chapters 02 to 10 list ways to sabotage your own implementation. Every sabotage should turn a test red. One that doesn't is a hole in your tests.
 6. **Peek at `code/chNN_name/`** last, if you're stuck or want to compare.
 
 ## Chapters
 
 ### Part C · CMake from scratch
 
-Each is a small standalone project: the C++ is given, the `CMakeLists.txt` is your exercise.
+Start here. Each is a small standalone project with its own exercise in `exercises/cmake/`: the C++ is given, the CMake is yours to write.
 
 | # | topic | you meet |
 | --- | ----- | -------- |
@@ -54,7 +72,7 @@ Each is a small standalone project: the C++ is given, the `CMakeLists.txt` is yo
 | # | topic | you meet |
 | --- | ----- | -------- |
 | [00](docs/00-setup.md) | Setup | CMake, FetchContent, GoogleTest, presets |
-| [01](docs/01-hello.md) | Hello, world | your first red bar, `TEST`, `EXPECT_EQ` |
+| [01](docs/01-hello.md) | Hello, world | what TDD is and why, your first red bar, `TEST`, `EXPECT_EQ` |
 | [02](docs/02-integers.md) | Integers | red/green/refactor, headers vs sources |
 | [03](docs/03-iteration.md) | Iteration | `for`, `string_view`, `EXPECT_THROW` |
 | [04](docs/04-vectors.md) | Vectors and iterators | `vector`, iterators, gMock matchers |
