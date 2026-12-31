@@ -2,23 +2,6 @@
 
 Your work: `exercises/cmake/c05_ctest/` · Answer key: `code/cmake/c05_ctest/`
 
-> **Your turn.** The folder has the `greet` library. Write:
->
-> - `greet_test.cpp`: a program that **exits 0 when `greet` behaves and non-zero when it doesn't**, printing what it expected and what it got;
-> - a `CMakeLists.txt` that builds it and registers two tests with CTest: one for `"world"` and one for `"Chris"`.
->
-> **Check:**
->
-> ```sh
-> cmake -S exercises/cmake/c05_ctest -B build/c05
-> cmake --build build/c05
-> ctest --test-dir build/c05
-> ```
->
-> Then break `greet()` on purpose and watch `ctest` go red.
->
-> **You'll need:** `enable_testing`, `add_test`. No GoogleTest yet.
-
 This is where the rest of the book starts: a test you can run with one command, and see fail. Before reaching for a framework, look at what a test *is* to CMake.
 
 ## A test is a program
@@ -106,6 +89,25 @@ ctest --test-dir build/c05 -V                # verbose: all output, pass or fail
 ctest --test-dir build/c05 -j 8              # run up to 8 tests at once
 ctest --test-dir build/c05 --rerun-failed    # only what failed last time
 ```
+
+## Your turn
+
+The folder has the `greet` library. Write:
+
+- `greet_test.cpp`: a program that **exits 0 when `greet` behaves and non-zero when it doesn't**, printing what it expected and what it got;
+- a `CMakeLists.txt` that builds it and registers two tests with CTest: one for `"world"` and one for `"Chris"`.
+
+**Check:**
+
+```sh
+cmake -S exercises/cmake/c05_ctest -B build/c05
+cmake --build build/c05
+ctest --test-dir build/c05
+```
+
+Then break `greet()` on purpose and watch `ctest` go red.
+
+**You'll need:** `enable_testing`, `add_test`. No GoogleTest yet.
 
 ## Break it on purpose
 

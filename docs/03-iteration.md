@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch03_iteration/` · Answer key: `code/ch03_iteration/`
 
-> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch03_iteration/`: `repeat_test.cpp`, `repeat.hpp`, `repeat.cpp`.
->
-> **Behaviour:** A function that repeats some text a given number of times. Decide what repeating zero times gives, and what a negative count means.
->
-> **Think about:** The boundaries: zero, one, many, and a count that makes no sense.
->
-> **You'll need:** `EXPECT_EQ` and `EXPECT_THROW(statement, ExceptionType)`. Assert the exception *type*: `EXPECT_ANY_THROW` can be fooled by an unrelated failure. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
->
-> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
-
 C++ has `for`, `while` and range-`for`. Today we use a plain `for` to repeat a string, and we meet `string_view` and testing for exceptions.
 
 ## Red
@@ -105,6 +95,18 @@ result.reserve(text.size() * static_cast<std::size_t>(count));
 ```
 
 This avoids repeated reallocation as the string grows. Run the tests: still green. You can only refactor with confidence because the tests exist.
+
+## Your turn
+
+Now write the tests yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch03_iteration/`: `repeat_test.cpp`, `repeat.hpp`, `repeat.cpp`.
+
+**Behaviour:** A function that repeats some text a given number of times. Decide what repeating zero times gives, and what a negative count means.
+
+**Think about:** The boundaries: zero, one, many, and a count that makes no sense.
+
+**You'll need:** `EXPECT_EQ` and `EXPECT_THROW(statement, ExceptionType)`. Assert the exception *type*: `EXPECT_ANY_THROW` can be fooled by an unrelated failure. Stuck on one of these? Look back at that part of the walkthrough, then write your own tests.
+
+Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 ## Break it on purpose
 

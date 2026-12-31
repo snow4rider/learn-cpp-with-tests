@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch06_wallet/` · Answer key: `code/ch06_wallet/`
 
-> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch06_wallet/`: `wallet_test.cpp`, `wallet.hpp`, `wallet.cpp`.
->
-> **Behaviour:** A wallet that holds an amount of a bitcoin-like type, accepts deposits, and allows withdrawals. A withdrawal bigger than the balance must be refused and must leave the balance alone.
->
-> **Think about:** What does the wallet look like *after* a failed withdrawal?
->
-> **You'll need:** `std::optional` (a value or nothing: `has_value()`, `std::nullopt`) and `enum class`. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
->
-> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
-
 This chapter covers three things Go people trip over: C++ **copies by default**, `const` is a promise the compiler enforces, and errors have more than one idiom.
 
 ## A wallet that deposits
@@ -135,6 +125,18 @@ Mind the direction: a *full* optional means *failure* here. That's why the tests
 Notice the second test also checks the balance **didn't change**. Failure paths are where state gets corrupted, so test the aftermath.
 
 `enum class` (scoped enum) keeps names out of the global scope and refuses silent conversion to `int`.
+
+## Your turn
+
+Now write the tests yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch06_wallet/`: `wallet_test.cpp`, `wallet.hpp`, `wallet.cpp`.
+
+**Behaviour:** A wallet that holds an amount of a bitcoin-like type, accepts deposits, and allows withdrawals. A withdrawal bigger than the balance must be refused and must leave the balance alone.
+
+**Think about:** What does the wallet look like *after* a failed withdrawal?
+
+**You'll need:** `std::optional` (a value or nothing: `has_value()`, `std::nullopt`) and `enum class`. Stuck on one of these? Look back at that part of the walkthrough, then write your own tests.
+
+Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 ## Break it on purpose
 

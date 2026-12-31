@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch01_hello/` · Answer key: `code/ch01_hello/`
 
-> **Your turn.** Before you read on, write the test yourself, then the code. The build already expects these files in `exercises/ch01_hello/`: `hello_test.cpp`, `hello.hpp`, `hello.cpp`.
->
-> **Behaviour:** A function `hello()` that returns `"Hello, world"`.
->
-> **Think about:** What does the failure look like *before* the code exists? Watch for three different reds: a missing file, a compile error, a wrong answer.
->
-> **You'll need:** `TEST(Suite, Name)` and `EXPECT_EQ(actual, expected)` from GoogleTest, and the commands from chapter 00.
->
-> Red, green, refactor. Peek at the answer key last.
-
 ## Red
 
 The rule of this book: **the test comes first, and you watch it fail.** A test you never saw fail might not test anything.
@@ -87,6 +77,18 @@ Expected equality of these values:
 ```
 
 Fix it back. You just did red, green, and a pointless refactor (nothing to clean up yet).
+
+## Your turn
+
+Now write the test yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch01_hello/`: `hello_test.cpp`, `hello.hpp`, `hello.cpp`.
+
+**Behaviour:** A function `hello()` that returns `"Hello, world"`.
+
+**Think about:** What does the failure look like *before* the code exists? Watch for three different reds: a missing file, a compile error, a wrong answer.
+
+**You'll need:** `TEST(Suite, Name)` and `EXPECT_EQ(actual, expected)` from GoogleTest, and the commands from chapter 00.
+
+Red, green, refactor. Peek at the answer key last.
 
 ## What you learned
 

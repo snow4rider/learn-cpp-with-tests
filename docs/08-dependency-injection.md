@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch08_di/` · Answer key: `code/ch08_di/`
 
-> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch08_di/`: `greet_test.cpp`, `greet.hpp`, `greet.cpp`.
->
-> **Behaviour:** A function that writes a greeting for a name to *any* output stream you hand it, not just the console.
->
-> **Think about:** How do you capture what was written without looking at the screen?
->
-> **You'll need:** `std::ostream&` as a parameter, and `std::ostringstream` in the test to capture the output. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
->
-> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
-
 How do you test a function that prints to the screen? Not by reading the screen. You hand it somewhere *else* to print.
 
 ## The naive version
@@ -78,6 +68,18 @@ Nothing to clean up: the injection *was* the refactor. Delete the old `std::cout
 If a function is hard to test, the design is telling you something. Here it said: "I'm too coupled to `cout`." Fixing the *test* problem improved the *design*. The function is now reusable for files, network sockets, string buffers and whatever you invent next year.
 
 The next chapter takes the same idea further, when the dependency is *behaviour*, not just a destination.
+
+## Your turn
+
+Now write the tests yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch08_di/`: `greet_test.cpp`, `greet.hpp`, `greet.cpp`.
+
+**Behaviour:** A function that writes a greeting for a name to *any* output stream you hand it, not just the console.
+
+**Think about:** How do you capture what was written without looking at the screen?
+
+**You'll need:** `std::ostream&` as a parameter, and `std::ostringstream` in the test to capture the output. Stuck on one of these? Look back at that part of the walkthrough, then write your own tests.
+
+Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 ## Break it on purpose
 

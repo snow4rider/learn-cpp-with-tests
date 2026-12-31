@@ -2,22 +2,6 @@
 
 Your work: `exercises/cmake/c07_presets/` · Answer key: `code/cmake/c07_presets/`
 
-> **Your turn.** The folder holds the finished C6 project, `CMakeLists.txt` included. Add a `CMakePresets.json` with two configurations:
->
-> - `dev`: Debug, built in `build/dev`;
-> - `release`: the same, but Release, built in `build/release`.
->
-> Each needs a configure, a build and a test preset, and the test presets should print a failing test's output.
->
-> **Check** (from inside the folder):
->
-> ```sh
-> cd exercises/cmake/c07_presets
-> cmake --preset release && cmake --build --preset release && ctest --preset release
-> ```
->
-> **You'll need:** the `configurePresets`, `buildPresets` and `testPresets` sections, `binaryDir`, `cacheVariables`, `inherits`.
-
 By now a full build command is long: a source folder, a build folder, a build type, maybe an option or two, and the same again for `ctest`. Get one of them wrong and you quietly test a different build than you configured. Presets name the whole set.
 
 ## CMakePresets.json
@@ -72,6 +56,24 @@ ctest --preset dev             # test
 Presets only work from the folder that holds `CMakePresets.json`. You can still add to them on the command line: `cmake --preset dev -DHELLO_WARNINGS_AS_ERRORS=ON`.
 
 If you have personal settings (a compiler path, a different generator), put them in `CMakeUserPresets.json`: same format, can `inherit` the shared ones, and isn't committed.
+
+## Your turn
+
+The folder holds the finished C6 project, `CMakeLists.txt` included. Add a `CMakePresets.json` with two configurations:
+
+- `dev`: Debug, built in `build/dev`;
+- `release`: the same, but Release, built in `build/release`.
+
+Each needs a configure, a build and a test preset, and the test presets should print a failing test's output.
+
+**Check** (from inside the folder):
+
+```sh
+cd exercises/cmake/c07_presets
+cmake --preset release && cmake --build --preset release && ctest --preset release
+```
+
+**You'll need:** the `configurePresets`, `buildPresets` and `testPresets` sections, `binaryDir`, `cacheVariables`, `inherits`.
 
 ## Break it on purpose
 

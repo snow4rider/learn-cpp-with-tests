@@ -2,17 +2,6 @@
 
 Your work: `exercises/cmake/c03_options/` · Answer key: `code/cmake/c03_options/`
 
-> **Your turn.** Same files as C2. Write a `CMakeLists.txt` that builds `greet` and `hello` as before, and also:
->
-> - uses C++17, and refuses to build if the compiler can't do it;
-> - turns on warnings for both targets (`-Wall -Wextra -Wpedantic`, or `/W4` on MSVC);
-> - has an option `HELLO_WARNINGS_AS_ERRORS`, off by default, that makes warnings errors;
-> - prints the build type while configuring, and defaults to `Debug`.
->
-> **Check:** `cmake -S exercises/cmake/c03_options -B build/c03 -DHELLO_WARNINGS_AS_ERRORS=ON` shows `-- Build type: Debug`, and the build is clean. Add an unused variable to `greet.cpp`: the build should now fail.
->
-> **You'll need:** `set`, `option`, `if`, `message`, `target_compile_options`.
-
 This is the chapter where CMake starts to look like a language.
 
 ## Variables
@@ -86,6 +75,19 @@ endforeach()
 `if(MSVC)` is true when the compiler is Microsoft's. The flags are `PRIVATE`: they are how *we* build, and nobody linking `greet` should inherit our warning policy.
 
 Writing the same block for every target is already getting tiresome. The next chapter turns it into a function.
+
+## Your turn
+
+Same files as C2. Write a `CMakeLists.txt` that builds `greet` and `hello` as before, and also:
+
+- uses C++17, and refuses to build if the compiler can't do it;
+- turns on warnings for both targets (`-Wall -Wextra -Wpedantic`, or `/W4` on MSVC);
+- has an option `HELLO_WARNINGS_AS_ERRORS`, off by default, that makes warnings errors;
+- prints the build type while configuring, and defaults to `Debug`.
+
+**Check:** `cmake -S exercises/cmake/c03_options -B build/c03 -DHELLO_WARNINGS_AS_ERRORS=ON` shows `-- Build type: Debug`, and the build is clean. Add an unused variable to `greet.cpp`: the build should now fail.
+
+**You'll need:** `set`, `option`, `if`, `message`, `target_compile_options`.
 
 ## Break it on purpose
 

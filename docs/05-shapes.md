@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch05_shapes/` · Answer key: `code/ch05_shapes/`
 
-> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch05_shapes/`: `shapes_test.cpp`, `shapes.hpp`, `shapes.cpp`.
->
-> **Behaviour:** Rectangles, circles and triangles (given three sides) that each know their area and perimeter, usable through one common interface.
->
-> **Think about:** How do you write the tests once and run them for every shape? And which shapes make a bug *visible*?
->
-> **You'll need:** A base class with a virtual destructor, parameterized tests (`TEST_P`, `INSTANTIATE_TEST_SUITE_P`) and `EXPECT_NEAR` for floating point. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
->
-> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
-
 Go has interfaces that types satisfy implicitly. C++ does it with **abstract base classes** and `virtual` functions. We'll write a `Shape` hierarchy and meet **parameterized tests**, which are the C++ answer to Go's table-driven tests.
 
 ## Start with one shape
@@ -107,6 +97,18 @@ double Circle::area() const { return pi * radius_ * radius_; }
 C++17 has no standard pi: `M_PI` is a common extension, not part of the language, and `std::numbers::pi` only arrives in C++20. A `constexpr` constant in `shapes.cpp` does the job.
 
 Then the triangle. Its area uses Heron's formula: with semi-perimeter `s = (a+b+c)/2`, area is `sqrt(s(s-a)(s-b)(s-c))`. A 3-4-5 triangle gives 6, easy to check by hand, so it makes a good *first* case. But use *two* different triangles: 3-4-5 alone is too forgiving (see "Break it on purpose"), so we add a 5-5-6 isosceles triangle whose area, 12, you can also check by hand.
+
+## Your turn
+
+Now write the tests yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch05_shapes/`: `shapes_test.cpp`, `shapes.hpp`, `shapes.cpp`.
+
+**Behaviour:** Rectangles, circles and triangles (given three sides) that each know their area and perimeter, usable through one common interface.
+
+**Think about:** How do you write the tests once and run them for every shape? And which shapes make a bug *visible*?
+
+**You'll need:** A base class with a virtual destructor, parameterized tests (`TEST_P`, `INSTANTIATE_TEST_SUITE_P`) and `EXPECT_NEAR` for floating point. Stuck on one of these? Look back at that part of the walkthrough, then write your own tests.
+
+Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 ## Break it on purpose
 

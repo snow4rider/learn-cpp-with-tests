@@ -50,7 +50,7 @@ Or run its executable directly for nicer output:
 
 ## How to use this book
 
-Every chapter starts with a **Your turn** box. It says what to build and which file names the build expects in `exercises/chNN_name/`. Write the test first, watch it fail, make it pass, refactor, then read the chapter to compare. Near the end, **Break it on purpose** shows you how to check your tests can actually fail. The finished code in `code/` is the answer key: peek last.
+Read the chapter first: it walks through one solution, test by test. Near the end, **Your turn** says what to build and which file names the build expects in `exercises/chNN_name/`. Write the test first, watch it fail, make it pass, refactor. Then **Break it on purpose** shows you how to check your tests can actually fail. The finished code in `code/` is the answer key: peek last.
 
 A test is *meaningful* when it would catch a real bug. Keep these in mind from chapter 01 on:
 

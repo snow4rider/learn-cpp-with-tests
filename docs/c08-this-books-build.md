@@ -2,18 +2,9 @@
 
 Your work: `exercises/cmake/c08_add_chapter/` · Answer key: `code/cmake/c08_add_chapter/`
 
-> **Your turn.** The folder is a two-chapter mini book: `chapters/c01_greet/` and `chapters/c02_add/`, each with its code, its GoogleTest tests, and a one-line `CMakeLists.txt` that calls `add_chapter(...)`. Nothing defines `add_chapter` yet. Write:
->
-> - `cmake/Chapter.cmake` with `add_chapter(<name> [SOURCES …] TESTS …)`: a static library from `SOURCES` (if any), a test executable `<name>_tests` linked to it and to GoogleTest, and every `TEST` registered with CTest;
-> - a top-level `CMakeLists.txt` that fetches GoogleTest and adds **every folder in `chapters/`**, so a third chapter needs no edit there.
->
-> **Check:** `ctest --test-dir build/c08` runs 4 tests. Copy `chapters/c02_add` to `chapters/c03_add_again` (rename it inside its `CMakeLists.txt`, too), configure again, and you have 6.
->
-> **You'll need:** everything from C1 to C7, plus `file(GLOB …)`.
+The first half of this chapter writes a small `add_chapter` for a two-chapter mini book, with each chapter in its own folder under `chapters/`. The second half reads this book's real build files, line by line. Everything in them is something you've met in Part C.
 
-Then, the second half of this chapter reads this book's real build files, line by line. Everything in them is something you've now written yourself.
-
-## Your add_chapter
+## A small add_chapter
 
 ```cmake
 # cmake/Chapter.cmake
@@ -65,12 +56,12 @@ Open each file beside this page.
 - `if(LCT_SANITIZE) add_compile_options(...) add_link_options(...)`: the one place the book sets flags **globally**, on purpose. A sanitizer has to be in every object file, GoogleTest's included, or it reports nonsense.
 - `FetchContent_Declare(googletest …)`: C6, word for word. `INSTALL_GTEST OFF` is another of GoogleTest's options, to skip its install rules.
 - `add_subdirectory(code/ch00_setup)`: chapter 00 always builds.
-- The `file(GLOB chapter_dirs …)` over `code/ch*`, then `if(LCT_SOLUTIONS)`: your glob, plus a choice. Every chapter *name* comes from `code/`, and the option picks which tree to build: `code/` (the answer key) or `exercises/` (yours). `code/cmake/` doesn't match `ch*`, so Part C stays out of it.
+- The `file(GLOB chapter_dirs …)` over `code/ch*`, then `if(LCT_SOLUTIONS)`: the same glob, plus a choice. Every chapter *name* comes from `code/`, and the option picks which tree to build: `code/` (the answer key) or `exercises/` (yours). `code/cmake/` doesn't match `ch*`, so Part C stays out of it.
 - `set(LCT_EXERCISE ON)` before the exercise loop: a variable the subdirectories inherit (C4: variables flow down), so `add_chapter` knows which mode it's in.
 
 ### `cmake/Chapter.cmake`
 
-Your `add_chapter`, plus three things:
+The small `add_chapter`, plus three things:
 
 - **Exercise mode.** When `LCT_EXERCISE` is on, it checks `if(EXISTS …)` for each test file. No test yet: `message(STATUS "…: waiting for your test …")` and `return()` from the function, so nothing is built. A test but a missing source: `message(FATAL_ERROR …)` with a friendlier message than CMake's own. That's the first red bar from chapter 01.
 - **`file(GLOB _watch CONFIGURE_DEPENDS …)`.** The result is never used. `CONFIGURE_DEPENDS` makes the *build* step re-check the glob and reconfigure if the files changed. That's how "just build again: the build notices new files" works.
@@ -91,6 +82,17 @@ add_chapter(ch02_integers
 ```
 
 One line per chapter, and now you know everything it does.
+
+## Your turn
+
+The folder is a two-chapter mini book: `chapters/c01_greet/` and `chapters/c02_add/`, each with its code, its GoogleTest tests, and a one-line `CMakeLists.txt` that calls `add_chapter(...)`. Nothing defines `add_chapter` yet. Write:
+
+- `cmake/Chapter.cmake` with `add_chapter(<name> [SOURCES …] TESTS …)`: a static library from `SOURCES` (if any), a test executable `<name>_tests` linked to it and to GoogleTest, and every `TEST` registered with CTest;
+- a top-level `CMakeLists.txt` that fetches GoogleTest and adds **every folder in `chapters/`**, so a third chapter needs no edit there.
+
+**Check:** `ctest --test-dir build/c08` runs 4 tests. Copy `chapters/c02_add` to `chapters/c03_add_again` (rename it inside its `CMakeLists.txt`, too), configure again, and you have 6.
+
+**You'll need:** everything from C1 to C7, plus `file(GLOB …)`.
 
 ## Break it on purpose
 

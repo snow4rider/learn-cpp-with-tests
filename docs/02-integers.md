@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch02_integers/` · Answer key: `code/ch02_integers/`
 
-> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch02_integers/`: `integers_test.cpp`, `integers.hpp`, `integers.cpp`.
->
-> **Behaviour:** A function that adds two integers, including negative numbers.
->
-> **Think about:** What would two *different* tests for something this small look like? If both would catch the same bug, one of them is redundant.
->
-> **You'll need:** `TEST` and `EXPECT_EQ`, from chapter 01.
->
-> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
-
 We write `add`. Small on purpose: this chapter is about the *rhythm* of red, green, refactor, and about how header and source files fit together.
 
 ## Red
@@ -90,6 +80,18 @@ static_assert(add(2, 2) == 4);
 ```
 
 `static_assert` is a test that runs *at compile time*. Neat, but the GoogleTest version is the one that tells you what went wrong, so keep that too.
+
+## Your turn
+
+Now write the tests yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch02_integers/`: `integers_test.cpp`, `integers.hpp`, `integers.cpp`.
+
+**Behaviour:** A function that adds two integers, including negative numbers.
+
+**Think about:** What would two *different* tests for something this small look like? If both would catch the same bug, one of them is redundant.
+
+**You'll need:** `TEST` and `EXPECT_EQ`, from chapter 01.
+
+Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 ## Break it on purpose
 

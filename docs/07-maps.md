@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch07_maps/` · Answer key: `code/ch07_maps/`
 
-> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch07_maps/`: `dictionary_test.cpp`, `dictionary.hpp`, `dictionary.cpp`.
->
-> **Behaviour:** A dictionary that can search for a word (the word might not be there), add a word, update a definition, and remove a word. Decide what happens when you add a word that exists, or update or remove one that doesn't.
->
-> **Think about:** Each failure case separately from the happy path.
->
-> **You'll need:** `std::unordered_map`, `std::optional` and `EXPECT_THROW`. New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
->
-> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
-
 C++ has two map types: `std::map` (sorted, tree) and `std::unordered_map` (hash). We'll build a tiny dictionary around `std::unordered_map` and meet a second use for `std::optional` and a famous trap.
 
 ## Search
@@ -106,6 +96,18 @@ Our errors are small types derived from `std::runtime_error`, so you can catch t
 ## Why exceptions here but a returned error in chapter 06?
 
 Honestly, either would do, and that's the point: pick one idiom per API and stay consistent. Exercise 1 asks you to swap.
+
+## Your turn
+
+Now write the tests yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch07_maps/`: `dictionary_test.cpp`, `dictionary.hpp`, `dictionary.cpp`.
+
+**Behaviour:** A dictionary that can search for a word (the word might not be there), add a word, update a definition, and remove a word. Decide what happens when you add a word that exists, or update or remove one that doesn't.
+
+**Think about:** Each failure case separately from the happy path.
+
+**You'll need:** `std::unordered_map`, `std::optional` and `EXPECT_THROW`. Stuck on one of these? Look back at that part of the walkthrough, then write your own tests.
+
+Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 ## Break it on purpose
 

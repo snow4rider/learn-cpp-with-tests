@@ -2,16 +2,6 @@
 
 Your work: `exercises/ch04_vectors/` · Answer key: `code/ch04_vectors/`
 
-> **Your turn.** Before you read on, write the tests yourself, then the code. The build already expects these files in `exercises/ch04_vectors/`: `sum_test.cpp`, `sum.hpp`, `sum.cpp`.
->
-> **Behaviour:** A function that sums a run of integers, and a second that takes several groups of integers and, for each group, sums everything *except its first element*.
->
-> **Think about:** Empty input, and a group with nothing in it.
->
-> **You'll need:** `std::vector`, iterators (`begin()`, `end()`), and gMock matchers: `EXPECT_THAT(value, ElementsAre(...))` (your stub already links `GTest::gmock_main`). New to one of these? Skim that part of the walkthrough, then come back and write your own tests.
->
-> Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
-
 Go has arrays and slices. C++ has `std::array` (fixed size) and `std::vector` (growable). There is no slice type in C++17: to talk about *part* of a vector you use a pair of **iterators**, one pointing at the first element you want and one just past the last.
 
 This chapter also introduces **GoogleMock matchers**, the `EXPECT_THAT` style, which makes tests about collections far more readable.
@@ -117,6 +107,18 @@ totals.push_back(group.empty() ? 0 : std::accumulate(std::next(group.begin()), g
 ```
 
 Run this test *before* adding the guard. It crashes. Configure with `cmake --preset dev -DLCT_SANITIZE=ON` and you get a report naming the problem (Apple Clang says `applying non-zero offset 4 to null pointer`; other compilers word it differently; run plain `cmake --preset dev` afterwards to turn it off). A crash with a stack trace beats a silently wrong answer, and sanitizers earn their keep here.
+
+## Your turn
+
+Now write the tests yourself, then the code, without copying from the walkthrough. The build already expects these files in `exercises/ch04_vectors/`: `sum_test.cpp`, `sum.hpp`, `sum.cpp`.
+
+**Behaviour:** A function that sums a run of integers, and a second that takes several groups of integers and, for each group, sums everything *except its first element*.
+
+**Think about:** Empty input, and a group with nothing in it.
+
+**You'll need:** `std::vector`, iterators (`begin()`, `end()`), and gMock matchers: `EXPECT_THAT(value, ElementsAre(...))` (your stub already links `GTest::gmock_main`). Stuck on one of these? Look back at that part of the walkthrough, then write your own tests.
+
+Choose your own function and class names: the chapter shows mine, so your tests will differ from mine, and that is fine. Red, green, refactor. Peek at the answer key last.
 
 ## Break it on purpose
 

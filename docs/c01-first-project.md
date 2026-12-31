@@ -4,20 +4,6 @@ Your work: `exercises/cmake/c01_first_project/` · Answer key: `code/cmake/c01_f
 
 Part C is about the build system: by its end, nothing in this book's own build is magic. Each chapter here is a small project of its own. The C++ is given; **the CMake is your exercise**.
 
-> **Your turn.** `exercises/cmake/c01_first_project/` holds a `main.cpp` and nothing else. Write the `CMakeLists.txt` next to it.
->
-> **Behaviour:** `cmake --build` produces a program called `hello` that prints `Hello from CMake`.
->
-> **Check:**
->
-> ```sh
-> cmake -S exercises/cmake/c01_first_project -B build/c01
-> cmake --build build/c01
-> ./build/c01/hello
-> ```
->
-> **You'll need:** three commands, `cmake_minimum_required`, `project` and `add_executable`. Peek at the answer key last.
-
 ## What you need
 
 - A C++ compiler: **GCC 13+**, **Clang 17+** or **MSVC 2022**
@@ -100,6 +86,22 @@ You only configure again when you change `CMakeLists.txt`, and even then `cmake 
 `-S` is the source folder and `-B` is the build folder, and they are different on purpose. Everything CMake and the compiler produce goes into `build/`. Your source tree stays clean, `git status` stays quiet (`build/` is in `.gitignore`), and you can wipe a build with `rm -rf build/c01` without losing anything. Keep several build folders side by side (debug, release, another compiler) from the same source.
 
 The build folder also holds `CMakeCache.txt`: the answers CMake worked out during configure (which compiler, which options). If a build gets confused, deleting the build folder is always safe.
+
+## Your turn
+
+`exercises/cmake/c01_first_project/` holds a `main.cpp` and nothing else. Write the `CMakeLists.txt` next to it.
+
+**Behaviour:** `cmake --build` produces a program called `hello` that prints `Hello from CMake`.
+
+**Check:**
+
+```sh
+cmake -S exercises/cmake/c01_first_project -B build/c01
+cmake --build build/c01
+./build/c01/hello
+```
+
+**You'll need:** three commands, `cmake_minimum_required`, `project` and `add_executable`. Peek at the answer key last.
 
 ## Break it on purpose
 

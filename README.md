@@ -25,11 +25,11 @@ Want to see what finished looks like? Run `cmake --preset solutions && cmake --b
 
 ## How each chapter works
 
-1. **Read the "Your turn" box** at the top: it says what to build, and which files the build expects in `exercises/chNN_name/`. It does not show you test code.
-2. **Write the test first.** Make it fail for the right reason (a missing file, a compile error, a wrong answer), and read the message.
-3. **Make it pass** with the least code you can, then **refactor** while it stays green.
-4. **Read on** to compare with the chapter's walkthrough. Your names and tests will differ from mine, and that's fine.
-5. **Break it on purpose.** Near the end, each chapter lists ways to sabotage your own implementation. Every sabotage should turn a test red. One that doesn't is a hole in your tests.
+1. **Read the walkthrough**: it builds one solution, test by test.
+2. **Go to "Your turn"** near the bottom: it says what to build, and which files the build expects in `exercises/chNN_name/`. Work from that, not by copying the walkthrough. Your names and tests will differ from mine, and that's fine.
+3. **Write the test first.** Make it fail for the right reason (a missing file, a compile error, a wrong answer), and read the message.
+4. **Make it pass** with the least code you can, then **refactor** while it stays green.
+5. **Break it on purpose.** Right after "Your turn", each chapter lists ways to sabotage your own implementation. Every sabotage should turn a test red. One that doesn't is a hole in your tests.
 6. **Peek at `code/chNN_name/`** last, if you're stuck or want to compare.
 
 ## Chapters

@@ -2,22 +2,6 @@
 
 Your work: `exercises/cmake/c02_libraries/` · Answer key: `code/cmake/c02_libraries/`
 
-> **Your turn.** The folder holds `include/greet.hpp`, `src/greet.cpp` and `main.cpp`. Write the `CMakeLists.txt`.
->
-> **Behaviour:** `greet` is built as its own **library**, and the program `hello` links it and prints `Hello, world`.
->
-> **Check:**
->
-> ```sh
-> cmake -S exercises/cmake/c02_libraries -B build/c02
-> cmake --build build/c02
-> ./build/c02/hello
-> ```
->
-> **Think about:** `main.cpp` says `#include "greet.hpp"`, but the header lives in `include/`. Who tells the compiler where to look, and should `hello` have to repeat it?
->
-> **You'll need:** `add_library`, `target_include_directories`, `target_link_libraries`.
-
 Every chapter of this book splits its code the same way: a library with the real code, and a separate program (the tests) that uses it. This chapter is that split, by hand.
 
 ## The layout
@@ -60,6 +44,24 @@ The keyword in the middle is the important part of this chapter. Each setting yo
 This is the idea that makes CMake scale: a target says what it needs and what its users need, once, and linking passes it along. Old CMake code sets global variables (`include_directories(...)`, `CMAKE_CXX_FLAGS`) instead. Avoid those: everything in this book is set per target.
 
 The second keyword, on `target_link_libraries(hello PRIVATE greet)`, works the same way: `hello` is a program nobody links, so `PRIVATE`. A library that uses `greet` in its own header would say `PUBLIC`.
+
+## Your turn
+
+The folder holds `include/greet.hpp`, `src/greet.cpp` and `main.cpp`. Write the `CMakeLists.txt`.
+
+**Behaviour:** `greet` is built as its own **library**, and the program `hello` links it and prints `Hello, world`.
+
+**Check:**
+
+```sh
+cmake -S exercises/cmake/c02_libraries -B build/c02
+cmake --build build/c02
+./build/c02/hello
+```
+
+**Think about:** `main.cpp` says `#include "greet.hpp"`, but the header lives in `include/`. Who tells the compiler where to look, and should `hello` have to repeat it?
+
+**You'll need:** `add_library`, `target_include_directories`, `target_link_libraries`.
 
 ## Break it on purpose
 

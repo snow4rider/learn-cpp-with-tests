@@ -2,17 +2,9 @@
 
 Your work: `exercises/cmake/c04_subdirectories/` · Answer key: `code/cmake/c04_subdirectories/`
 
-> **Your turn.** The code is now split into two folders, `greet/` (the library) and `app/` (the program). Write:
->
-> - a top-level `CMakeLists.txt` that pulls in both folders;
-> - a `CMakeLists.txt` in each folder for its own target;
-> - `cmake/Helpers.cmake` with a function `hello_program(<name> SOURCES … LIBS …)` that makes an executable with warnings on and links `LIBS`, and that stops configure with a clear message if `SOURCES` is missing.
->
-> **Check:** it builds, `./build/c04/app/hello` prints `Hello, world`, and `app/CMakeLists.txt` is a single `hello_program(...)` call.
->
-> **You'll need:** `add_subdirectory`, `include`, `function`, `cmake_parse_arguments`.
-
 One `CMakeLists.txt` for a whole project gets long. Real projects give each folder its own, and wrap repeated steps in functions. This is exactly how this book is built: one `add_chapter(...)` line per chapter.
+
+Here the code is split into `greet/` (the library) and `app/` (the program).
 
 ## add_subdirectory
 
@@ -64,7 +56,7 @@ Arguments are named in the first line. A function has its own variable scope, so
 
 ## Keyword arguments
 
-`hello_program(hello SOURCES main.cpp LIBS greet)` looks like a built-in command because `cmake_parse_arguments` splits the arguments into groups:
+We want one call per program: `hello_program(hello SOURCES main.cpp LIBS greet)`. It can look like a built-in command, because `cmake_parse_arguments` splits the arguments into groups:
 
 ```cmake
 function(hello_program name)
@@ -91,6 +83,18 @@ hello_program(hello
 ```
 
 Compare with this book's own `exercises/ch02_integers/CMakeLists.txt`. Same shape.
+
+## Your turn
+
+The folder holds `greet/` and `app/`, with the C++ but no CMake. Write:
+
+- a top-level `CMakeLists.txt` that pulls in both folders;
+- a `CMakeLists.txt` in each folder for its own target;
+- `cmake/Helpers.cmake` with a function `hello_program(<name> SOURCES … LIBS …)` that makes an executable with warnings on and links `LIBS`, and that stops configure with a clear message if `SOURCES` is missing.
+
+**Check:** it builds, `./build/c04/app/hello` prints `Hello, world`, and `app/CMakeLists.txt` is a single `hello_program(...)` call.
+
+**You'll need:** `add_subdirectory`, `include`, `function`, `cmake_parse_arguments`.
 
 ## Break it on purpose
 

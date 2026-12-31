@@ -2,15 +2,6 @@
 
 Your work: `exercises/cmake/c06_googletest/` · Answer key: `code/cmake/c06_googletest/`
 
-> **Your turn.** Same `greet` library as C5. Replace the hand-rolled test with GoogleTest:
->
-> - `greet_test.cpp` with two `TEST(...)`s: `"world"` and `"Chris"`;
-> - a `CMakeLists.txt` that downloads GoogleTest at configure time, builds the tests, and makes **each `TEST` show up in `ctest` separately**.
->
-> **Check:** `ctest --test-dir build/c06` lists `Greet.GreetsTheWorld` and `Greet.GreetsChris`.
->
-> **You'll need:** `FetchContent_Declare`, `FetchContent_MakeAvailable`, `GTest::gtest_main`, `include(GoogleTest)`, `gtest_discover_tests`. git must be installed.
-
 C5's test program worked, but you wrote the comparison, the message and the exit code yourself. A framework does that for every test, and prints both values when one fails. C++ has no package manager, so the question is how to get one.
 
 ## FetchContent
@@ -86,6 +77,17 @@ Expected equality of these values:
 ```
 
 Compare with the message you wrote by hand in C5.
+
+## Your turn
+
+Same `greet` library as C5. Replace the hand-rolled test with GoogleTest:
+
+- `greet_test.cpp` with two `TEST(...)`s: `"world"` and `"Chris"`;
+- a `CMakeLists.txt` that downloads GoogleTest at configure time, builds the tests, and makes **each `TEST` show up in `ctest` separately**.
+
+**Check:** `ctest --test-dir build/c06` lists `Greet.GreetsTheWorld` and `Greet.GreetsChris`.
+
+**You'll need:** `FetchContent_Declare`, `FetchContent_MakeAvailable`, `GTest::gtest_main`, `include(GoogleTest)`, `gtest_discover_tests`. git must be installed.
 
 ## Break it on purpose
 
